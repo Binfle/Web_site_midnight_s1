@@ -1,0 +1,165 @@
+/* ── LISTES contenu page ── */
+p { margin-bottom:.65rem; } p:last-child { margin-bottom:0; }
+ul { list-style:none; padding:0; }
+ul li {
+  padding:.3rem 0 .3rem 1.4rem; position:relative;
+  border-bottom:1px solid rgba(255,255,255,.03);
+}
+ul li:last-child { border-bottom:none; }
+ul li::before { content:'▸'; position:absolute; left:0; color:var(--dream); font-size:.8rem; top:.45rem; }
+strong { color:var(--white); font-weight:600; }
+.hl-red    { color:var(--red-light);    font-weight:600; }
+.hl-gold   { color:var(--gold-light);   font-weight:600; }
+.hl-blue   { color:var(--blue-light);   font-weight:600; }
+.hl-green  { color:var(--green);        font-weight:600; }
+.hl-void   { color:var(--dream-light);  font-weight:600; }
+.hl-orange { color:var(--orange);       font-weight:600; }
+.hl-teal   { color:var(--teal);         font-weight:600; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position:sticky; top:0; z-index:9999;
+  background:rgba(10,9,15,0.92);
+  border-bottom:1px solid #2a2540;
+}
+
+.navbar-inner {
+  height:58px;
+  display:flex; align-items:center; padding:0 32px; gap:4px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.navbar-inner::-webkit-scrollbar { display:none; }
+
+.nav-raid-label {
+  font-family:'Share Tech Mono',monospace; font-size:10px;
+  letter-spacing:3px; text-transform:uppercase; color:#7c6fa0;
+  padding-right:20px; border-right:1px solid #2a2540; margin-right:12px;
+  white-space:nowrap; flex-shrink:0;
+}
+
+.nav-list {
+  display:flex; align-items:center; gap:2px; list-style:none;
+}
+
+.nav-list > li { position:relative; display:flex; align-items:stretch; }
+
+.nav-link {
+  display:flex; align-items:center; gap:7px; padding:6px 13px;
+  border-radius:3px; text-decoration:none;
+  transition:background 0.15s, color 0.15s; white-space:nowrap;
+}
+.nav-link:not(.disabled):not(.active):hover { background:#181622; }
+.nav-link.active {
+  background:rgba(155,109,214,0.18);
+  border:1px solid rgba(155,109,214,0.45);
+}
+.nav-link.disabled { cursor:default; opacity:0.38; pointer-events:none; }
+
+.nav-num {
+  font-family:'Share Tech Mono',monospace; font-size:10px; color:#7c6fa0;
+  background:#181622; width:18px; height:18px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.nav-link.active .nav-num { background:rgba(155,109,214,0.3); color:#c084fc; }
+.nav-name { font-family:'Share Tech Mono',monospace; font-size:11px; color:#e2dff0; }
+.nav-link.active .nav-name { color:#c084fc; }
+.nav-link.disabled .nav-name { color:#7c6fa0; }
+
+.nav-soon {
+  font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:1px;
+  padding:1px 5px; border-radius:2px;
+  background:rgba(124,111,160,0.15); color:#7c6fa0;
+  border:1px solid rgba(124,111,160,0.2);
+}
+
+.nav-sep { width:1px; height:20px; background:#2a2540; margin:0 6px; flex-shrink:0; }
+
+.nav-raid-sep {
+  display:flex; align-items:center; gap:8px; padding:0 8px; flex-shrink:0;
+}
+.nav-raid-sep span {
+  font-family:'Share Tech Mono',monospace; font-size:9px;
+  letter-spacing:2px; color:#4a4060; text-transform:uppercase;
+}
+
+/* ── DROPDOWN ── */
+/* Le dropdown est positionné par rapport à .navbar (sticky),
+   pas par rapport au navbar-inner qui a overflow */
+.nav-has-drop { position:static; }
+
+.nav-has-drop > .nav-link { position:relative; }
+
+.nav-dropdown {
+  position:fixed;       /* fixed = sort complètement de tout contexte */
+  min-width:160px;
+  background:#111018;
+  border:1px solid #2a2540;
+  border-top:2px solid #8b5cf6;
+  list-style:none;
+  padding:.3rem 0;
+  z-index:10000;
+  top:58px;             /* hauteur de la navbar */
+
+  /* Fix hover : transition douce + zone tampon */
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  transition-delay: 0s;
+}
+
+.nav-dropdown {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  transition-delay: 0s;
+}
+
+.nav-has-drop:hover .nav-dropdown,
+.nav-has-drop:focus-within .nav-dropdown {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: all;
+  transition-delay: 0.08s;
+}
+
+/* Zone tampon invisible — la souris peut traverser
+   l'espace entre le bouton et le menu sans fermer */
+.nav-has-drop .nav-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+/* neutraliser les styles de liste du contenu page */
+.nav-dropdown li {
+  padding:0;
+  border-bottom:none;
+  position:static;
+}
+.nav-dropdown li::before { content:none; }
+
+.nav-dropdown li a {
+  display:block;
+  padding:.55rem 1.1rem;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px; letter-spacing:1.5px;
+  color:#9d94be;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .12s, background .12s, padding-left .12s;
+}
+.nav-dropdown li a:hover {
+  color:#e2dff0;
+  background:rgba(139,92,246,.12);
+  padding-left:1.4rem;
+}
+.nav-dropdown li a.active {
+  color:#c9a84c;
+}

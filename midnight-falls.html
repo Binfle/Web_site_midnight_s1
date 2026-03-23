@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="navbar_new.css">
+<title>Midnight Falls (L'ura) — Guide de Raid Midnight</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg:        #0d0e14;
+    --panel:     #13151f;
+    --border:    #2a2d3e;
+    --gold:      #c9a84c;
+    --gold-light:#e8c96b;
+    --void:      #7b5ea7;
+    --void-light:#a07ecf;
+    --red:       #c94c4c;
+    --red-light: #e87070;
+    --green:     #4caf80;
+    --blue:      #4c8fc9;
+    --blue-light:#70b0e8;
+    --orange:    #d4843a;
+    --cosmic:    #60b8d4;
+    --cosmic-light:#80d8f4;
+    --text:      #cdd2e0;
+    --text-dim:  #848a9e;
+    --white:     #f0f2f8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:var(--bg); color:var(--text);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:17px; line-height:1.65;
+  padding:0 1rem 4rem;
+  position: relative;
+  z-index: 0;
+}
+  .container { max-width:860px; margin:0 auto; }
+
+  .header {
+  text-align:center; padding:2.5rem 1rem 2rem;
+  border-bottom:1px solid var(--border); margin-bottom:2rem; position:relative;
+  z-index: 0;
+}
+  .header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%,
+      rgba(212,192,96,.12) 0%, rgba(123,94,167,.1) 50%, transparent 70%);
+    pointer-events:none;
+  }
+  .boss-name {
+    font-family:'Cinzel',serif; font-size:clamp(2rem,5.5vw,3.2rem);
+    font-weight:900; color:var(--white); letter-spacing:.06em;
+    text-shadow:0 0 40px rgba(96,184,212,.6), 0 2px 0 rgba(0,0,0,.8);
+  }
+  .boss-sub {
+    font-family:'Cinzel',serif; font-size:1rem;
+    color:var(--cosmic-light); letter-spacing:.22em; text-transform:uppercase; margin-top:.4rem;
+  }
+  .tags { display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem; }
+  .tag {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.12em; padding:.25rem .8rem; border-radius:2px; border:1px solid;
+  }
+  .tag-nm  { color:var(--green);       border-color:var(--green);       background:rgba(76,175,128,.1); }
+  .tag-hm  { color:var(--orange);      border-color:var(--orange);      background:rgba(212,132,58,.1); }
+  .tag-mm  { color:var(--red);         border-color:var(--red);         background:rgba(201,76,76,.1); }
+  .tag-fin { color:var(--cosmic-light); border-color:var(--cosmic);     background:rgba(96,184,212,.1); }
+  .tag-bl  { color:var(--gold);        border-color:var(--gold);        background:rgba(201,168,76,.12); }
+
+  .warning-box {
+    background:rgba(212,132,58,.08); border:1px solid rgba(212,132,58,.4);
+    border-left:4px solid var(--orange); border-radius:6px;
+    padding:1rem 1.4rem; margin-bottom:1.8rem; font-size:.93rem;
+  }
+  .warning-box strong { color:var(--orange); }
+
+  .phase-label {
+    font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--text-dim); padding:.5rem 0 .3rem; margin-bottom:.5rem; border-bottom:1px solid var(--border);
+  }
+  .phase-label span { color:var(--gold-light); }
+
+  section { background:var(--panel); border:1px solid var(--border); border-radius:6px; margin-bottom:1.4rem; overflow:hidden; }
+  .section-header { display:flex; align-items:center; gap:.75rem; padding:.9rem 1.4rem; border-bottom:1px solid var(--border); }
+  .section-icon { font-size:1.3rem; flex-shrink:0; }
+  .section-title { font-family:'Cinzel',serif; font-size:1.05rem; font-weight:700; letter-spacing:.06em; }
+  .section-badge {
+    margin-left:auto; font-family:'Cinzel',serif; font-size:.68rem;
+    letter-spacing:.12em; padding:.2rem .65rem; border-radius:2px; border:1px solid; white-space:nowrap;
+  }
+  .section-body { padding:1.1rem 1.4rem; }
+
+  .s-p1 .section-header  { background:rgba(96,184,212,.07); }
+  .s-p1 .section-title   { color:var(--cosmic-light); }
+  .s-p1 .section-badge   { color:var(--cosmic); border-color:var(--cosmic); background:rgba(96,184,212,.1); }
+
+  .s-void .section-header { background:rgba(123,94,167,.1); }
+  .s-void .section-title  { color:var(--void-light); }
+  .s-void .section-badge  { color:var(--void-light); border-color:var(--void); background:rgba(123,94,167,.1); }
+
+  .s-crystal .section-header { background:rgba(76,175,128,.07); }
+  .s-crystal .section-title  { color:var(--green); }
+  .s-crystal .section-badge  { color:var(--green); border-color:var(--green); background:rgba(76,175,128,.1); }
+
+  .s-tank .section-header { background:rgba(201,76,76,.08); }
+  .s-tank .section-title  { color:var(--red-light); }
+  .s-tank .section-badge  { color:var(--red); border-color:var(--red); background:rgba(201,76,76,.1); }
+
+  .s-heal .section-header { background:rgba(76,175,128,.08); }
+  .s-heal .section-title  { color:var(--green); }
+  .s-heal .section-badge  { color:var(--green); border-color:var(--green); background:rgba(76,175,128,.1); }
+
+  .s-p2 .section-header  { background:rgba(201,168,76,.1); border-bottom-color:var(--gold); }
+  .s-p2 .section-title   { color:var(--gold-light); }
+  .s-p2 .section-badge   { color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,.1); }
+
+  .s-raid .section-header { background:rgba(201,168,76,.08); }
+  .s-raid .section-title  { color:var(--gold-light); }
+  .s-raid .section-badge  { color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,.1); }
+
+  .s-wipe .section-header { background:rgba(201,76,76,.15); border-bottom-color:var(--red); }
+  .s-wipe .section-title  { color:var(--red-light); }
+
+  p { margin-bottom:.65rem; } p:last-child { margin-bottom:0; }
+  ul { list-style:none; padding:0; }
+  ul li {
+    padding:.3rem 0 .3rem 1.4rem; position:relative;
+    border-bottom:1px solid rgba(255,255,255,.03);
+  }
+  ul li:last-child { border-bottom:none; }
+  ul li::before { content:'▸'; position:absolute; left:0; color:var(--void); font-size:.8rem; top:.45rem; }
+  strong { color:var(--white); font-weight:600; }
+  .hl-red    { color:var(--red-light);    font-weight:600; }
+  .hl-gold   { color:var(--gold-light);   font-weight:600; }
+  .hl-blue   { color:var(--blue-light);   font-weight:600; }
+  .hl-green  { color:var(--green);        font-weight:600; }
+  .hl-void   { color:var(--void-light);   font-weight:600; }
+  .hl-orange { color:var(--orange);       font-weight:600; }
+  .hl-cosmic { color:var(--cosmic-light); font-weight:600; }
+
+  .alert {
+    display:flex; gap:.8rem; align-items:flex-start;
+    background:rgba(201,76,76,.08); border:1px solid rgba(201,76,76,.4);
+    border-left:3px solid var(--red); border-radius:4px;
+    padding:.85rem 1rem; margin:.8rem 0; font-size:.94rem;
+  }
+  .alert-icon { font-size:1.2rem; flex-shrink:0; margin-top:.05rem; }
+  .alert.gold { background:rgba(201,168,76,.07); border-color:rgba(201,168,76,.35); border-left-color:var(--gold); }
+  .alert.void { background:rgba(123,94,167,.08); border-color:rgba(123,94,167,.4); border-left-color:var(--void-light); }
+  .alert.cosmic { background:rgba(96,184,212,.07); border-color:rgba(96,184,212,.35); border-left-color:var(--cosmic); }
+
+  .diff-table { width:100%; border-collapse:collapse; font-size:.93rem; margin-top:.6rem; }
+  .diff-table th {
+    font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
+    color:var(--text-dim); text-transform:uppercase;
+    padding:.4rem .8rem; text-align:left; border-bottom:1px solid var(--border);
+  }
+  .diff-table td { padding:.45rem .8rem; border-bottom:1px solid rgba(255,255,255,.04); }
+  .diff-table tr:last-child td { border-bottom:none; }
+  .d-nm { color:var(--green); } .d-hm { color:var(--orange); } .d-mm { color:var(--red-light); }
+
+  .role-table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  .role-table th {
+    font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
+    color:var(--text-dim); text-transform:uppercase;
+    padding:.5rem .8rem; text-align:left; border-bottom:1px solid var(--border);
+  }
+  .role-table td { padding:.5rem .8rem; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:top; }
+  .role-table tr:last-child td { border-bottom:none; }
+  .role-label { font-family:'Cinzel',serif; font-size:.8rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+
+  .footer {
+    text-align:center; margin-top:2.5rem; padding-top:1.5rem;
+    border-top:1px solid var(--border); font-size:.82rem;
+    color:var(--text-dim); font-family:'Cinzel',serif; letter-spacing:.12em;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<nav class="navbar">
+<div class="navbar-inner">
+  <span class="nav-raid-label">Flèche du Vide</span>
+  <ul class="nav-list">
+    <li class="nav-has-drop">
+      <a href="imperator-averzian.html" class="nav-link">
+        <span class="nav-num">1</span><span class="nav-name">Averzian ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="imperator-averzian.html">Stratégie</a></li>
+        <li><a href="meca-viewer_averzian.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vorasius-guide.html" class="nav-link">
+        <span class="nav-num">2</span><span class="nav-name">Vorasius ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vorasius-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_voracius.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vaelgor-ezzorak-guide.html" class="nav-link">
+        <span class="nav-num">3</span><span class="nav-name">Vaelgor &amp; Ezzorak ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vaelgor-ezzorak-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vaelgor.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="fallen-king-salhadaar-guide.html" class="nav-link">
+        <span class="nav-num">4</span><span class="nav-name">Salhadaar ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="fallen-king-salhadaar-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_salhadaar.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="lightblinded-vanguard-guide.html" class="nav-link">
+        <span class="nav-num">5</span><span class="nav-name">Vanguard ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="lightblinded-vanguard-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vanguard.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>March on Quel'Danas</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="beloren.html" class="nav-link">
+        <span class="nav-num">6</span><span class="nav-name">Belo'ren ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="beloren.html">Stratégie</a></li>
+        <li><a href="beloren.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="midnight-falls.html" class="nav-link active">
+        <span class="nav-num">7</span><span class="nav-name">L'ura ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="midnight-falls.html">Stratégie</a></li>
+        <li><a href="midnight-falls.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>Faille du Rêve</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="chimaerus-guide.html" class="nav-link">
+        <span class="nav-num">8</span><span class="nav-name">Chimaerus ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="chimaerus-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_chimaerus.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</nav>
+
+<div class="container">
+
+  <div class="header">
+    <div class="boss-name">MIDNIGHT FALLS — L'URA</div>
+    <div class="boss-sub">March on Quel'Danas · Boss Final · Multi-phases</div>
+    <div class="tags">
+      <span class="tag tag-nm">NORMAL</span>
+      <span class="tag tag-hm">HÉROÏQUE</span>
+      <span class="tag tag-mm">MYTHIQUE</span>
+      <span class="tag tag-fin">BOSS FINAL S1</span>
+      <span class="tag tag-bl">⚡ BL PHASE 2</span>
+    </div>
+  </div>
+
+  <!-- AVERTISSEMENT DONNÉES -->
+  <div class="warning-box">
+    <strong>Note sur ce guide :</strong> Midnight Falls a ouvert le 31 mars 2026. Ce guide est basé sur le journal de rencontre officiel (Warcraft Wiki) et les données de beta/PTR. Certaines précisions de stratégie (timings exacts, assignations optimales) devront être ajustées une fois les premières clears documentées. <strong>Ce guide sera à compléter avec les notes de guilde et les sources Mythic Trap une fois disponibles.</strong>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-label">PHASE 1 — L'ura active</div>
+
+  <!-- DEATH'S DIRGE -->
+  <section class="s-p1">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Death's Dirge — Mélodie & Runes sombres</span>
+      <span class="section-badge">MÉCANIQUE CENTRALE</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>L'ura chante une mélodie et <strong>marque des joueurs avec des Dark Runes</strong> correspondant à chaque note.</li>
+        <li>Elle tire ensuite un <strong>laser balayant</strong> qui active chaque Dark Rune touché — les joueurs marqués subissent des dégâts massifs.</li>
+        <li>Objectif : se positionner pour que le laser <strong>n'active pas les runes</strong>, ou encaisser les runes dans le bon ordre.</li>
+      </ul>
+      <table class="diff-table" style="margin-top:.8rem;">
+        <tr><th>Difficulté</th><th>Comportement</th></tr>
+        <tr><td class="d-nm">Normal</td><td>Nombre de notes fixe</td></tr>
+        <tr><td class="d-hm">Héroïque</td><td>Nombre de notes augmente à chaque mélodie</td></tr>
+        <tr><td class="d-mm">Mythique</td><td>Death's Dirge <strong>n'est pas cast avant Grim Symphony</strong> — le schéma de phase est décalé, ne pas supposer le même ordre qu'en HM</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SAFEGUARD PRISM -->
+  <section class="s-p1">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Safeguard Prism — Boucliers à interrompre</span>
+      <span class="section-badge">HM UNIQUEMENT</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>L'ura génère des <strong>Safeguard Matrices</strong> tournantes qui réduisent ses dégâts subis de <strong>33% par stack</strong> (jusqu'à 20 secondes).</li>
+        <li>Chaque Matrix tente de se renforcer via le cast <strong>Safeguard</strong> — <span class="hl-red">interrompre ce cast</span> pour retirer un stack.</li>
+        <li>Retirer tous les stacks <strong>détruit la Matrix</strong>.</li>
+      </ul>
+      <div class="alert void" style="margin-top:.7rem;">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>MM uniquement : Safeguard Prism n'existe pas.</strong> Le combat est donc plus difficile en Mythique — plus de bouclier protecteur, L'ura est exposée en permanence mais les autres mécaniques sont amplifiées.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRIM SYMPHONY -->
+  <section class="s-void">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Grim Symphony — Split du raid</span>
+      <span class="section-badge">POSITIONNEMENT</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>L'ura canalise <strong>Grim Symphony</strong> — les joueurs doivent <strong>se séparer en deux groupes</strong> sur les côtés opposés de l'arène.</li>
+        <li>Si les joueurs restent groupés : dégâts en cascade qui se propagent → dégâts raid massifs.</li>
+        <li>Split typique : deux groupes égaux à gauche et droite du boss.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HEAVEN'S GLAIVES -->
+  <section class="s-p1">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Heaven's Glaives — Lames tourbillonnantes</span>
+      <span class="section-badge">ESQUIVER</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>L'ura libère des <strong>lames tourbillonnantes</strong> qui ricochent dans la salle.</li>
+        <li>Les lames perdent de la vitesse et infligent des dégâts réduits en rebondissant — <strong>les dégâts initiaux sont les plus dangereux.</strong></li>
+        <li>Esquiver les trajectoires directes, les rebonds sont plus prévisibles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HEAVEN'S LANCE -->
+  <section class="s-tank">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Heaven's Lance — Tank mechanic (stacks)</span>
+      <span class="section-badge">TANK</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>L'ura accumule des <strong>ornements de verre</strong> jusqu'à 5 stacks, puis les projette sur sa cible actuelle.</li>
+        <li>Chaque impact inflige des dégâts et applique <strong>Impaled</strong> : DoT + <span class="hl-red">+50% dégâts subis de Heaven's Lance (cumulable).</span></li>
+        <li><strong>Switch tank</strong> avant l'accumulation de trop de stacks Impaled.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DAWN CRYSTALS -->
+  <section class="s-crystal">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Dawn Crystals — Cristaux à protéger</span>
+      <span class="section-badge">HM · MM CRITIQUE</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Des <strong>Dusk Crystals</strong> (sombres) apparaissent — ils perdent de la vie progressivement. Si leur vie tombe à zéro : <span class="hl-red">Cosmic Fracture</span> (dégâts massifs sur tout le raid).</li>
+        <li>En les soignant jusqu'à 100% de vie, ils se transforment en <strong>Dawn Crystals</strong> (purifiés) — portables par les joueurs.</li>
+        <li>Un joueur tenant un Dawn Crystal subit un DoT continu (<em>Glimmering</em>). Faire tourner les porteurs si nécessaire.</li>
+        <li>Si un Dawn Crystal n'est pas tenu : il irradie des dégâts croissants sur tout le raid (<em>Radiance</em>).</li>
+      </ul>
+      <div class="alert void" style="margin-top:.8rem;">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>HM :</strong> les Dawn Crystals peuvent pleurer des <em>Tears of L'ura</em> si touchés par des dégâts Cosmiques → dégâts dans un rayon de 3m. Un joueur doit intercepter chaque larme.<br>
+        <strong>MM :</strong> si un Dawn Crystal est détruit → <span class="hl-red">Light's End : +500% dégâts subis sur tout le raid pendant 10 minutes.</span> Irréversible. Protéger les cristaux à tout prix.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEATH'S DIRGE / VOID TENTACLES -->
+  <section class="s-void">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Void Tentacles — Adds à contrôler</span>
+      <span class="section-badge">DPS · CONTROL</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Des tentacules du Vide apparaissent périodiquement et doivent être <strong>tenus à l'écart du raid.</strong></li>
+        <li>Trop de tentacules simultanément → surcharge des heals → wipe progressif.</li>
+        <li>Assigner des DPS dédiés à la rotation de kill des tentacules.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <div class="phase-label" style="margin-top:2rem;">PHASE 2 — The Darkwell · <span>BL ICI</span></div>
+
+  <section class="s-p2">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Shattered Sky + The Darkwell — Phase finale</span>
+      <span class="section-badge">BL · BURN</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>Shattered Sky</strong> : L'ura déclenche une pluie d'obscurité infligeant des dégâts d'Ombre constants pendant 25 secondes sur tout le raid.</li>
+        <li><strong>The Darkwell</strong> : un beam central apparaît qui <span class="hl-red">vaporise instantanément</span> tout joueur dans la zone. <strong>Ne jamais entrer dans le Darkwell.</strong></li>
+        <li><strong>Dark Quasar</strong> : des jets de vide émanent du Darkwell — esquiver les zones.</li>
+        <li><strong>BL + tous les CDs DPS</strong> dès le début de la phase — c'est la fenêtre de kill. Le combat a un <strong>enrage strict</strong> : si L'ura n'est pas tuée avant que la boucle devienne ingérable, le raid wipe.</li>
+      </ul>
+      <div class="alert gold" style="margin-top:.8rem;">
+        <span class="alert-icon">⚠️</span>
+        <div>Koroboost (source) indique un <strong>DPS minimum de 40 000 DPS d'équipe</strong> requis pour passer l'enrage. Ce chiffre est issu d'une source secondaire non officielle — je le mentionne à titre indicatif, à confirmer en progression.</div>
+      </div>
+      <div class="alert void" style="margin-top:.7rem;">
+        <span class="alert-icon">⚠️</span>
+        <div><strong>MM uniquement :</strong> le Darkwell s'étend plus agressivement pendant Dark Quasar. La zone safe se réduit plus vite qu'en HM.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSUMÉ PAR RÔLE -->
+  <section class="s-raid" style="margin-top:2rem;">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <span class="section-title">Résumé par Rôle</span>
+    </div>
+    <div class="section-body" style="padding:0;">
+      <table class="role-table">
+        <tr><th>Rôle</th><th>Priorités</th></tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--red-light);">🛡️ TANKS</span></td>
+          <td>Switch sur Heaven's Lance (stacks Impaled) · Tenir les Void Tentacles à l'écart · Grandes défensives pendant Death's Dirge si ciblé · Ne jamais entrer dans le Darkwell</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--green);">💚 HEALS</span></td>
+          <td>Soigner les Dusk Crystals → Dawn Crystals · Gérer le DoT des porteurs de cristaux · CD heal sur Shattered Sky (P2) · Death's Dirge sur Mythique : dispell actif obligatoire</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--blue-light);">⚔️ DPS</span></td>
+          <td>Interrompre Safeguard (HM) · Rotation kill Void Tentacles · Intercepter Tears of L'ura (HM) · Protéger Dawn Crystals (MM) · Porter les Dawn Crystals par rotation · BL P2 + burn</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--gold-light);">👥 TOUT LE RAID</span></td>
+          <td>Split sur Grim Symphony · Esquiver Heaven's Glaives · Se positionner selon les Dark Runes · Jamais dans le Darkwell · Esquiver Dark Quasar (P2)</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- POINTS CRITIQUES -->
+  <section class="s-wipe">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Points Critiques — Ne Pas Rater</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><span class="hl-red">The Darkwell = mort instantanée.</span> Ne jamais entrer dans la zone centrale en Phase 2.</li>
+        <li><span class="hl-red">MM : Dawn Crystal détruit = +500% dégâts subis 10 minutes.</span> Combat terminé. Protéger les cristaux à tout prix.</li>
+        <li><strong>Grim Symphony :</strong> rester groupé = dégâts en cascade. Le split doit être rapide et propre.</li>
+        <li><strong>Death's Dirge :</strong> en MM, pas de cast avant Grim Symphony — ne pas supposer le même timing qu'en HM.</li>
+        <li><strong>Safeguard Matrices (HM) :</strong> non interrompues → L'ura à -99% dégâts subis → DPS nul → enrage.</li>
+        <li><strong>Heaven's Lance :</strong> stacks Impaled non clearés par un swap → tank mort.</li>
+        <li><span class="hl-gold">BL uniquement en Phase 2</span> — ne pas le gaspiller en P1.</li>
+        <li>Enrage strict en P2 — venir avec le DPS d'équipe maximal, consommables obligatoires.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    MARCH ON QUEL'DANAS · SAISON 1 MIDNIGHT · BOSS FINAL — Guide Raid
+  </div>
+
+</div>
+</body>
+</html>

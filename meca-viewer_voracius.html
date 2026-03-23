@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mécanique Viewer — Voracius</title>
+<link rel="stylesheet" href="navbar_new.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+
+</style>
+<style>
+
+:root {
+  --bg:       #0a090f;
+  --surface:  #111018;
+  --surface2: #181622;
+  --surface3: #1e1b2e;
+  --border:   #2a2540;
+  --border2:  #3a3458;
+  --accent:   #8b5cf6;
+  --accent2:  #c084fc;
+  --text:     #e2dff0;
+  --muted:    #7c6fa0;
+  --dim:      #4a4468;
+
+  --tank:  #ef4444;
+  --heal:  #22c55e;
+  --dps:   #60a5fa;
+  --raid:  #f59e0b;
+  --meca:  #a855f7;
+
+  --tank-bg: rgba(239,68,68,0.12);
+  --heal-bg: rgba(34,197,94,0.12);
+  --dps-bg:  rgba(96,165,250,0.12);
+  --raid-bg: rgba(245,158,11,0.12);
+  --meca-bg: rgba(168,85,247,0.14);
+
+  --everyone-bg: rgba(245,158,11,0.18);
+  --everyone:    #f59e0b;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:var(--bg); color:var(--text);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:17px; line-height:1.65;
+  padding:0 1rem 4rem;
+  position: relative;
+  z-index: 0;
+}
+
+/* ─── HEADER PAGE ─────────────────────────────── */
+  .header {
+  text-align:center; padding:2.5rem 1rem 2rem;
+  border-bottom:1px solid var(--border); margin-bottom:2rem; position:relative;
+  z-index: 0;
+}
+  .header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%,
+      rgba(212,192,96,.12) 0%, rgba(123,94,167,.1) 50%, transparent 70%);
+    pointer-events:none;
+  }
+.page-header {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-header-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1.5px;
+}
+
+/* ─── BOSS SELECTOR ───────────────────────────── */
+.boss-nav {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.boss-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.boss-btn:hover { border-color: var(--accent); color: var(--accent2); }
+
+.boss-btn.active {
+  background: rgba(139,92,246,0.15);
+  border-color: var(--accent);
+  color: var(--accent2);
+}
+
+.boss-num {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: var(--dim);
+}
+.boss-btn.active .boss-num {
+  background: rgba(139,92,246,0.3);
+  color: var(--accent2);
+}
+
+/* ─── MECA LIST (left sidebar) ─────────────────── */
+.viewer-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .viewer-layout { grid-template-columns: 1fr; }
+}
+
+.meca-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meca-item {
+  padding: 10px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meca-item:hover { border-color: var(--border2); background: var(--surface2); }
+
+.meca-item.active {
+  border-color: var(--border2);
+  border-left-color: var(--c, var(--accent));
+  background: var(--surface2);
+}
+
+.meca-item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.meca-item.active .dot { opacity: 1; }
+
+.meca-item-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.meca-item.active .meca-item-name { color: var(--text); }
+
+.meca-item-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ─── MAIN PANEL ───────────────────────────────── */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* ─── VIDEO ZONE ───────────────────────────────── */
+.video-zone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.video-zone video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* placeholder quand pas de vidéo */
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+}
+
+.placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.35;
+}
+
+.placeholder-icon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(139,92,246,0.4);
+  background: rgba(10,9,15,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: rgba(139,92,246,0.7);
+  margin-left: 4px;
+}
+
+.placeholder-text {
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* badge rôle superposé en bas à gauche */
+.video-badge-overlay {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.role-chip {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  font-weight: 400;
+  display: inline-block;
+}
+
+.role-chip.everyone {
+  background: var(--everyone-bg);
+  color: var(--everyone);
+  border: 1px solid rgba(245,158,11,0.45);
+}
+.role-chip.tank  { background: var(--tank-bg);  color: var(--tank);  border: 1px solid rgba(239,68,68,0.4); }
+.role-chip.heal  { background: var(--heal-bg);  color: var(--heal);  border: 1px solid rgba(34,197,94,0.4); }
+.role-chip.dps   { background: var(--dps-bg);   color: var(--dps);   border: 1px solid rgba(96,165,250,0.4); }
+.role-chip.meca  { background: var(--meca-bg);  color: var(--meca);  border: 1px solid rgba(168,85,247,0.4); }
+
+.action-summary {
+  background: rgba(10,9,15,0.88);
+  border: 1px solid rgba(42,37,64,0.8);
+  border-left: 3px solid var(--everyone);
+  padding: 8px 14px;
+  border-radius: 0 2px 2px 0;
+  max-width: 420px;
+}
+
+.action-summary p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.5;
+}
+
+/* barre de progression vidéo */
+.video-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.08s linear;
+  z-index: 11;
+}
+
+/* ─── INFO PANEL ───────────────────────────────── */
+.info-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 650px) {
+  .info-panel { grid-template-columns: 1fr; }
+}
+
+.info-left {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border);
+}
+
+.info-right {
+  padding: 22px 24px;
+  background: var(--surface2);
+}
+
+/* nom + icône */
+.meca-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meca-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.meca-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.meca-type {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* description */
+.meca-desc p {
+  font-size: 15px;
+  color: #bbb8cc;
+  margin-bottom: 9px;
+}
+.meca-desc p:last-child { margin-bottom: 0; }
+
+.meca-desc strong { color: var(--text); font-weight: 600; }
+
+/* que faire */
+.what-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.what-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--raid);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1.25;
+  text-shadow: 0 0 20px rgba(245,158,11,0.3);
+}
+
+.what-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.what-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.what-item-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--raid);
+  margin-top: 7px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.what-item p {
+  font-size: 15px;
+  color: #ccc8e0;
+  line-height: 1.55;
+}
+
+.what-item p strong { color: #fff; }
+
+/* tags de difficulté */
+.diff-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.diff-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+
+.diff-tag.normal { background: rgba(34,197,94,0.12); color: var(--heal); border: 1px solid rgba(34,197,94,0.3); }
+.diff-tag.heroic { background: rgba(245,158,11,0.12); color: var(--raid); border: 1px solid rgba(245,158,11,0.3); }
+.diff-tag.mythic { background: rgba(239,68,68,0.12);  color: var(--tank); border: 1px solid rgba(239,68,68,0.3); }
+
+/* ─── ANIMATIONS ───────────────────────────────── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.main-panel { animation: fadeSlide 0.22s ease; }
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="navbar-inner">
+  <span class="nav-raid-label">Flèche du Vide</span>
+  <ul class="nav-list">
+    <li class="nav-has-drop">
+      <a href="imperator-averzian.html" class="nav-link">
+        <span class="nav-num">1</span><span class="nav-name">Averzian ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="imperator-averzian.html">Stratégie</a></li>
+        <li><a href="meca-viewer_averzian.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vorasius-guide.html" class="nav-link active">
+        <span class="nav-num">2</span><span class="nav-name">Vorasius ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vorasius-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_voracius.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vaelgor-ezzorak-guide.html" class="nav-link">
+        <span class="nav-num">3</span><span class="nav-name">Vaelgor &amp; Ezzorak ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vaelgor-ezzorak-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vaelgor.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="fallen-king-salhadaar-guide.html" class="nav-link">
+        <span class="nav-num">4</span><span class="nav-name">Salhadaar ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="fallen-king-salhadaar-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_salhadaar.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="lightblinded-vanguard-guide.html" class="nav-link">
+        <span class="nav-num">5</span><span class="nav-name">Vanguard ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="lightblinded-vanguard-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vanguard.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>March on Quel'Danas</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="beloren.html" class="nav-link">
+        <span class="nav-num">6</span><span class="nav-name">Belo'ren ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="beloren.html">Stratégie</a></li>
+        <li><a href="beloren.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="midnight-falls.html" class="nav-link">
+        <span class="nav-num">7</span><span class="nav-name">L'ura ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="midnight-falls.html">Stratégie</a></li>
+        <li><a href="midnight-falls.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>Faille du Rêve</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="chimaerus-guide.html" class="nav-link">
+        <span class="nav-num">8</span><span class="nav-name">Chimaerus ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="chimaerus-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_chimaerus.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-label">Saison 1 Midnight</div>
+  <div class="page-header-title">Mécaniques &amp; Boss</div>
+</div>
+
+<!-- BOSS NAV -->
+<div class="boss-nav">
+  <button class="boss-btn" onclick="window.location.href='meca-viewer_averzian.html'">
+    <span class="boss-num">1</span> Averzian
+  </button>
+  <button class="boss-btn active" onclick="window.location.href='meca-viewer_voracius.html'">
+    <span class="boss-num">2</span> Vorasius
+  </button>
+  <button class="boss-btn" onclick="window.location.href='meca-viewer_vaelgor.html'">
+    <span class="boss-num">3</span> Vaelgor &amp; Ezzorak
+  </button>
+  <button class="boss-btn" onclick="window.location.href='meca-viewer_salhadaar.html'">
+    <span class="boss-num">4</span> Salhadaar
+  </button>
+  <button class="boss-btn" onclick="window.location.href='meca-viewer_vanguard.html'">
+    <span class="boss-num">5</span> Vanguard
+  </button>
+  <button class="boss-btn" onclick="window.location.href='meca-viewer_chimaerus.html'">
+    <span class="boss-num">6</span> Chimaerus
+  </button>
+</div>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="viewer-layout">
+
+  <!-- LISTE MÉCANIQUES -->
+  <div class="meca-list" id="mecaList"></div>
+
+  <!-- PANNEAU PRINCIPAL -->
+  <div class="main-panel" id="mainPanel">
+
+    <!-- ZONE VIDÉO -->
+    <div class="video-zone" id="videoZone" onclick="togglePlay()">
+      <video id="mainVideo" preload="none" loop muted playsinline></video>
+
+      <div class="video-placeholder" id="placeholder">
+        <div class="placeholder-grid"></div>
+        <div class="placeholder-icon">
+          <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+        </div>
+        <span class="placeholder-text">Clip de la mécanique</span>
+      </div>
+
+      <div class="video-badge-overlay" id="videoBadge">
+        <span class="role-chip everyone" id="roleChip">Tout le raid</span>
+        <div class="action-summary">
+          <p id="actionText">—</p>
+        </div>
+      </div>
+
+      <div class="video-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="info-panel">
+      <div class="info-left">
+        <div class="meca-title-row">
+          <div class="meca-icon" id="mecaIcon">⚔</div>
+          <div>
+            <div class="meca-name" id="mecaName">—</div>
+            <div class="meca-type" id="mecaType">—</div>
+          </div>
+        </div>
+        <div class="meca-desc" id="mecaDesc"></div>
+      </div>
+
+      <div class="info-right">
+        <div class="what-label">Que faire</div>
+        <div class="what-title" id="whatTitle">—</div>
+        <div class="what-list" id="whatList"></div>
+        <div class="diff-tags" id="diffTags"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* ─── DONNÉES ──────────────────────────────────── */
+const BOSSES = [
+  {
+    name: `Voracius`,
+    mecas: [
+
+      {
+        name: `Primordial Roar`,
+        type: `Pull and knockback`,
+        icon: `🔴`,
+        iconUrl: `https://assets2.mythictrap.com/vs-dr-mqd/vorasius/primordialRoar.jpg`,
+        role: `everyone`,
+        roleLabel: `Tout le raid`,
+        action: `RESTEZ SUR LA PLATEFORME\nPENDANT LE PULL`,
+        desc: [
+          `Le boss canalise en <strong>attirant tous les joueurs</strong> vers lui et inflige des dégâts raid.`,
+          `À la fin de la canalisation, Voracius inflige des <strong>dégâts supplémentaires</strong> et <strong>projette les joueurs</strong> en arrière.`,
+        ],
+        what: `Rester sur la plateforme`,
+        whatItems: [
+          { text: `<strong>Ne vous laissez pas éjecter</strong> de la plateforme lors du knockback.` },
+          { text: `Anticipez la direction du knockback et <strong>positionnez-vous en conséquence</strong>.` },
+        ],
+        diffs: [`normal`, `heroic`, `mythic`],
+        videoSrc: `voracius/primordialRoar.mp4`,
+      },
+
+      {
+        name: `Shadowclaw Slam`,
+        type: `Tank soak`,
+        icon: `🟠`,
+        iconUrl: `https://assets2.mythictrap.com/vs-dr-mqd/vorasius/shadowclawSlam.jpg`,
+        role: `tank`,
+        roleLabel: `Tank`,
+        action: `SOAK ET SWAP APRÈS 2 SMASHES\nESQUIVEZ L'ANNEAU EXPANSIF`,
+        desc: [
+          `Un cercle apparaît au sol. Le <strong>tank doit entrer dedans</strong> pour le soak — sinon wipe.`,
+          `Les 2 premiers Slams créent des <strong>murs de Cristaux du Vide</strong> des deux côtés de la salle. Ne restez pas du mauvais côté !`,
+          `Ces murs sont détruits par les <strong>explosions des adds</strong>. En Mythique, il faut 3 explosions.`,
+          `Quelques secondes après, le cercle explose en créant des <strong>Aftershocks</strong> — un anneau qui s'agrandit et explose plusieurs fois.`,
+        ],
+        what: `Soak et dodge`,
+        whatItems: [
+          { text: `<strong>Tank :</strong> soakez le cercle, swapez après 2 smashes (debuff de vulnérabilité physique ×150%).` },
+          { text: `<strong>Tout le raid :</strong> esquivez l'anneau expansif qui explose en s'agrandissant.` },
+          { text: `<strong>Ne restez pas bloqué</strong> derrière un mur de cristal — anticipez les spawns.` },
+        ],
+        diffs: [`normal`, `heroic`, `mythic`],
+        videoSrc: `voracius/shadowclawSlam.mp4`,
+      },
+
+      {
+        name: `Blisterburst`,
+        type: `Add management`,
+        icon: `🟣`,
+        iconUrl: `https://assets2.mythictrap.com/vs-dr-mqd/vorasius/blisterburst.jpg`,
+        role: `everyone`,
+        roleLabel: `Tout le raid`,
+        action: `ESQUIVEZ LES CERCLES\nKITEZ LES ADDS PRÈS DES MURS`,
+        desc: [
+          `Spawne des adds <strong>Blistercreep</strong> qui se fixent sur des joueurs aléatoires, infligent des dégâts et ralentissent. Le slow peut être <strong>dispellé</strong>.`,
+          `Crée également de <strong>petits cercles AoE</strong> qui touchent quiconque est dedans.`,
+          `En mourant, les adds infligent des <strong>dégâts shadow raid-wide</strong> et explosent dans un rayon de 8m.`,
+          `Les joueurs fixés doivent <strong>kiter leur add près des murs de cristal</strong> pour les détruire avec l'explosion.`,
+          `En Mythique : les murs nécessitent 3 explosions, et les adds laissent une <strong>flaque au sol</strong> en mourant.`,
+        ],
+        what: `Kiter et détruire les murs`,
+        whatItems: [
+          { text: `<strong>Joueurs fixés :</strong> kitez votre add près d'un mur de cristal avant de le tuer.` },
+          { text: `<strong>Tout le raid :</strong> esquivez les cercles AoE et l'explosion de 8m à la mort de l'add.` },
+          { text: `Le <strong>slow peut être dispellé</strong> — priorité aux joueurs qui doivent se déplacer vers les murs.` },
+        ],
+        diffs: [`normal`, `heroic`, `mythic`],
+        videoSrc: `voracius/blisterburst.mp4`,
+      },
+
+      {
+        name: `Void Breath`,
+        type: `Beam`,
+        icon: `💙`,
+        iconUrl: `https://assets2.mythictrap.com/vs-dr-mqd/vorasius/voidBreath.jpg`,
+        role: `everyone`,
+        roleLabel: `Tout le raid`,
+        action: `REPÉREZ D'OÙ PART LE RAYON\nBOUGEZ DE L'AUTRE CÔTÉ`,
+        desc: [
+          `Voracius balaie un <strong>rayon mortel lentement</strong> à travers la salle et inflige des dégâts raid pulsés pendant 30 secondes.`,
+          `Le rayon commence <strong>aléatoirement à gauche ou à droite</strong> — faites attention !`,
+          `Si les <strong>murs de cristal ne sont pas détruits</strong>, vous ne pourrez pas éviter ce sort.`,
+        ],
+        what: `Éviter le rayon`,
+        whatItems: [
+          { text: `<strong>Repérez</strong> de quel côté commence le rayon dès le début du cast.` },
+          { text: `<strong>Bougez immédiatement</strong> de l'autre côté avant qu'il vous atteigne.` },
+          { text: `<strong>Prérequis :</strong> les murs de cristal doivent être détruits pour pouvoir traverser.` },
+        ],
+        diffs: [`normal`, `heroic`, `mythic`],
+        videoSrc: `voracius/voidBreath.mp4`,
+      },
+
+    ]
+  },
+];
+/* ─── STATE ────────────────────────────────────── */
+let currentBoss  = 0;
+let currentMeca  = 0;
+let isPlaying    = false;
+let progressTimer= null;
+
+/* ─── RENDER ───────────────────────────────────── */
+const ROLE_COLORS = {
+  everyone: '#f59e0b',
+  tank: '#ef4444',
+  heal: '#22c55e',
+  dps: '#60a5fa',
+  meca: '#a855f7',
+};
+
+function renderMecaList() {
+  const boss = BOSSES[currentBoss];
+  const list = document.getElementById('mecaList');
+  list.innerHTML = boss.mecas.map((m, i) => {
+    const iconHtml = m.iconUrl
+      ? `<img src="${m.iconUrl}" alt="" style="width:28px;height:28px;border-radius:3px;border:1px solid var(--border2);flex-shrink:0;object-fit:cover;" onerror="this.style.display='none'">`
+      : `<span style="font-size:16px;flex-shrink:0;">${m.icon}</span>`;
+    return `
+    <div class="meca-item ${i === currentMeca ? 'active' : ''}"
+         style="--c: ${ROLE_COLORS[m.role] || '#8b5cf6'}"
+         onclick="selectMeca(${i})">
+      ${iconHtml}
+      <div>
+        <div class="meca-item-name">${m.name}</div>
+        <div class="meca-item-sub">${m.type}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMainPanel() {
+  const m = BOSSES[currentBoss].mecas[currentMeca];
+
+  /* vidéo */
+  const video = document.getElementById('mainVideo');
+  const placeholder = document.getElementById('placeholder');
+  stopVideo();
+  video.src = m.videoSrc || '';
+  placeholder.style.display = m.videoSrc ? 'none' : 'flex';
+
+  /* badge role */
+  const roleChip = document.getElementById('roleChip');
+  roleChip.className = `role-chip ${m.role}`;
+  roleChip.textContent = m.roleLabel;
+
+  /* action summary */
+  document.getElementById('actionText').textContent = m.action;
+
+  /* left panel */
+  const iconEl = document.getElementById('mecaIcon');
+  if (m.iconUrl) {
+    iconEl.innerHTML = `<img src="${m.iconUrl}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:3px;" onerror="this.style.display='none'">`;
+  } else {
+    iconEl.textContent = m.icon;
+  }
+  document.getElementById('mecaName').textContent = m.name;
+  document.getElementById('mecaType').textContent = m.type;
+  document.getElementById('mecaDesc').innerHTML = m.desc.map(d => `<p>${d}</p>`).join('');
+
+  /* right panel */
+  document.getElementById('whatTitle').textContent = m.what;
+  document.getElementById('whatList').innerHTML = m.whatItems.map(w => `
+    <div class="what-item">
+      <div class="what-item-dot"></div>
+      <p>${w.text}</p>
+    </div>
+  `).join('');
+
+  const diffMap = { normal: 'Normal', heroic: 'Héroïque', mythic: 'Mythique' };
+  document.getElementById('diffTags').innerHTML = m.diffs.map(d =>
+    `<span class="diff-tag ${d}">${diffMap[d]}</span>`
+  ).join('');
+
+  /* re-animate */
+  const panel = document.getElementById('mainPanel');
+  panel.style.animation = 'none';
+  panel.offsetHeight;
+  panel.style.animation = '';
+}
+
+/* ─── NAVIGATION ───────────────────────────────── */
+function selectBoss(btn, idx) {
+  document.querySelectorAll('.boss-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentBoss = idx;
+  currentMeca = 0;
+  renderMecaList();
+  renderMainPanel();
+}
+
+function selectMeca(idx) {
+  currentMeca = idx;
+  renderMecaList();
+  renderMainPanel();
+}
+
+/* ─── LECTEUR VIDÉO ────────────────────────────── */
+function togglePlay() {
+  const video = document.getElementById('mainVideo');
+  if (!video.src) return;
+  isPlaying ? stopVideo() : startVideo();
+}
+
+function startVideo() {
+  const video = document.getElementById('mainVideo');
+  video.play().then(() => {
+    isPlaying = true;
+    document.getElementById('placeholder').style.display = 'none';
+    startProgress(video);
+  }).catch(() => {});
+}
+
+function stopVideo() {
+  const video = document.getElementById('mainVideo');
+  video.pause();
+  isPlaying = false;
+  clearInterval(progressTimer);
+  document.getElementById('progressBar').style.width = '0%';
+}
+
+function startProgress(video) {
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => {
+    if (!video.duration) return;
+    const pct = (video.currentTime / video.duration) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    if (video.ended) { stopVideo(); }
+  }, 80);
+}
+
+/* ─── INIT ──────────────────────────────────────── */
+renderMecaList();
+renderMainPanel();
+
+</script>
+</body>
+</html>

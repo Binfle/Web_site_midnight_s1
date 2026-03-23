@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="navbar_new.css">
+<title>Belo'ren, Fils d'Al'ar — Guide de Raid Midnight</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg:        #0d0e14;
+    --panel:     #13151f;
+    --border:    #2a2d3e;
+    --gold:      #c9a84c;
+    --gold-light:#e8c96b;
+    --void:      #7b5ea7;
+    --void-light:#a07ecf;
+    --red:       #c94c4c;
+    --red-light: #e87070;
+    --green:     #4caf80;
+    --blue:      #4c8fc9;
+    --blue-light:#70b0e8;
+    --orange:    #d4843a;
+    --light-col: #d4c060;
+    --light-dim: #f0e080;
+    --text:      #cdd2e0;
+    --text-dim:  #848a9e;
+    --white:     #f0f2f8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:var(--bg); color:var(--text);
+  font-family:'Crimson Pro',Georgia,serif;
+  font-size:17px; line-height:1.65;
+  padding:0 1rem 4rem;
+  position: relative;
+  z-index: 0;
+}
+  .container { max-width:860px; margin:0 auto; }
+
+  .header {
+  text-align:center; padding:2.5rem 1rem 2rem;
+  border-bottom:1px solid var(--border); margin-bottom:2rem; position:relative;
+  z-index: 0;
+}
+  .header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%,
+      rgba(212,192,96,.12) 0%, rgba(123,94,167,.1) 50%, transparent 70%);
+    pointer-events:none;
+  }
+  .boss-name {
+    font-family:'Cinzel',serif; font-size:clamp(1.8rem,5vw,3rem);
+    font-weight:900; color:var(--white); letter-spacing:.06em;
+    text-shadow:0 0 40px rgba(212,192,96,.5), 0 2px 0 rgba(0,0,0,.8);
+  }
+  .boss-sub {
+    font-family:'Cinzel',serif; font-size:1rem;
+    color:var(--light-col); letter-spacing:.22em; text-transform:uppercase; margin-top:.4rem;
+  }
+  .tags { display:flex; justify-content:center; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem; }
+  .tag {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.12em; padding:.25rem .8rem; border-radius:2px; border:1px solid;
+  }
+  .tag-nm   { color:var(--green);      border-color:var(--green);      background:rgba(76,175,128,.1); }
+  .tag-hm   { color:var(--orange);     border-color:var(--orange);     background:rgba(212,132,58,.1); }
+  .tag-mm   { color:var(--red);        border-color:var(--red);        background:rgba(201,76,76,.1); }
+  .tag-2p   { color:var(--gold);       border-color:var(--gold);       background:rgba(201,168,76,.12); }
+  .tag-nobl { color:var(--text-dim);   border-color:var(--border);     background:rgba(255,255,255,.03); }
+
+  /* COLOR RULE BOX */
+  .color-rule {
+    display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:2rem;
+  }
+  @media(max-width:540px){ .color-rule{ grid-template-columns:1fr; } }
+  .cr-col {
+    border-radius:6px; padding:1rem 1.2rem; border:1px solid; text-align:center;
+  }
+  .cr-lumiere { background:rgba(212,192,96,.1); border-color:rgba(212,192,96,.5); border-top:3px solid var(--light-col); }
+  .cr-vide    { background:rgba(123,94,167,.1);  border-color:rgba(123,94,167,.5);  border-top:3px solid var(--void-light); }
+  .cr-label {
+    font-family:'Cinzel',serif; font-size:.9rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; margin-bottom:.4rem;
+  }
+  .cr-lumiere .cr-label { color:var(--light-dim); }
+  .cr-vide    .cr-label { color:var(--void-light); }
+  .cr-desc { font-size:.9rem; color:var(--text-dim); }
+
+  .phase-label {
+    font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--text-dim); padding:.5rem 0 .3rem; margin-bottom:.5rem; border-bottom:1px solid var(--border);
+  }
+  .phase-label span { color:var(--gold-light); }
+
+  .img-block {
+    margin-bottom:1.4rem; border:1px solid var(--border);
+    border-radius:6px; overflow:hidden; background:var(--panel);
+  }
+  .img-block-header {
+    padding:.7rem 1.4rem; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .img-block-title {
+    font-family:'Cinzel',serif; font-size:.95rem; font-weight:700;
+    color:var(--light-col); letter-spacing:.06em;
+  }
+  .img-block-body { padding:1rem; text-align:center; }
+  .img-block-body img { max-width:100%; border-radius:4px; display:block; margin:0 auto; }
+  .img-caption {
+    margin-top:.7rem; font-size:.82rem; color:var(--text-dim);
+    font-family:'Cinzel',serif; letter-spacing:.08em; text-transform:uppercase;
+  }
+
+  section { background:var(--panel); border:1px solid var(--border); border-radius:6px; margin-bottom:1.4rem; }
+  .section-header { display:flex; align-items:center; gap:.75rem; padding:.9rem 1.4rem; border-bottom:1px solid var(--border); }
+  .section-icon { font-size:1.3rem; flex-shrink:0; }
+  .section-title { font-family:'Cinzel',serif; font-size:1.05rem; font-weight:700; letter-spacing:.06em; }
+  .section-badge {
+    margin-left:auto; font-family:'Cinzel',serif; font-size:.68rem;
+    letter-spacing:.12em; padding:.2rem .65rem; border-radius:2px; border:1px solid; white-space:nowrap;
+  }
+  .section-body { padding:1.1rem 1.4rem; }
+
+  .s-color .section-header { background:linear-gradient(90deg, rgba(212,192,96,.08), rgba(123,94,167,.08)); }
+  .s-color .section-title  { color:var(--gold-light); }
+  .s-color .section-badge  { color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,.1); }
+
+  .s-soak .section-header  { background:rgba(76,143,201,.08); }
+  .s-soak .section-title   { color:var(--blue-light); }
+  .s-soak .section-badge   { color:var(--blue); border-color:var(--blue); background:rgba(76,143,201,.1); }
+
+  .s-adds .section-header  { background:rgba(201,76,76,.08); }
+  .s-adds .section-title   { color:var(--red-light); }
+  .s-adds .section-badge   { color:var(--red); border-color:var(--red); background:rgba(201,76,76,.1); }
+
+  .s-miroir .section-header{ background:rgba(123,94,167,.08); }
+  .s-miroir .section-title { color:var(--void-light); }
+  .s-miroir .section-badge { color:var(--void-light); border-color:var(--void); background:rgba(123,94,167,.1); }
+
+  .s-tank .section-header  { background:rgba(201,76,76,.08); }
+  .s-tank .section-title   { color:var(--red-light); }
+  .s-tank .section-badge   { color:var(--red); border-color:var(--red); background:rgba(201,76,76,.1); }
+
+  .s-orb .section-header   { background:rgba(76,175,128,.06); }
+  .s-orb .section-title    { color:var(--green); }
+  .s-orb .section-badge    { color:var(--green); border-color:var(--green); background:rgba(76,175,128,.1); }
+
+  .s-p2 .section-header    { background:rgba(212,192,96,.1); border-bottom-color:var(--light-col); }
+  .s-p2 .section-title     { color:var(--light-dim); }
+  .s-p2 .section-badge     { color:var(--light-col); border-color:var(--light-col); background:rgba(212,192,96,.08); }
+
+  .s-raid .section-header  { background:rgba(201,168,76,.08); }
+  .s-raid .section-title   { color:var(--gold-light); }
+  .s-raid .section-badge   { color:var(--gold); border-color:var(--gold); background:rgba(201,168,76,.1); }
+
+  .s-wipe .section-header  { background:rgba(201,76,76,.15); border-bottom-color:var(--red); }
+  .s-wipe .section-title   { color:var(--red-light); }
+
+  p { margin-bottom:.65rem; } p:last-child { margin-bottom:0; }
+  ul { list-style:none; padding:0; }
+  ul li {
+    padding:.3rem 0 .3rem 1.4rem; position:relative;
+    border-bottom:1px solid rgba(255,255,255,.03);
+  }
+  ul li:last-child { border-bottom:none; }
+  ul li::before { content:'▸'; position:absolute; left:0; color:var(--void); font-size:.8rem; top:.45rem; }
+  .nav-dropdown li::before { content:none; }
+  .nav-dropdown li { padding:0; border-bottom:none; position:static; }
+  strong { color:var(--white); font-weight:600; }
+  .hl-red    { color:var(--red-light);  font-weight:600; }
+  .hl-gold   { color:var(--gold-light); font-weight:600; }
+  .hl-blue   { color:var(--blue-light); font-weight:600; }
+  .hl-green  { color:var(--green);      font-weight:600; }
+  .hl-void   { color:var(--void-light); font-weight:600; }
+  .hl-orange { color:var(--orange);     font-weight:600; }
+  .hl-light  { color:var(--light-dim);  font-weight:600; }
+
+  .lum  { color:var(--light-dim); font-weight:600; }
+  .vide { color:var(--void-light); font-weight:600; }
+
+  .alert {
+    display:flex; gap:.8rem; align-items:flex-start;
+    background:rgba(201,76,76,.08); border:1px solid rgba(201,76,76,.4);
+    border-left:3px solid var(--red); border-radius:4px;
+    padding:.85rem 1rem; margin:.8rem 0; font-size:.94rem;
+  }
+  .alert-icon { font-size:1.2rem; flex-shrink:0; margin-top:.05rem; }
+  .alert.gold { background:rgba(201,168,76,.07); border-color:rgba(201,168,76,.35); border-left-color:var(--gold); }
+  .alert.void { background:rgba(123,94,167,.08); border-color:rgba(123,94,167,.4); border-left-color:var(--void-light); }
+  .alert.light{ background:rgba(212,192,96,.07); border-color:rgba(212,192,96,.35); border-left-color:var(--light-col); }
+
+  .rebirth-ramp {
+    width:100%; border-collapse:collapse; font-size:.93rem; margin-top:.7rem;
+  }
+  .rebirth-ramp th {
+    font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
+    color:var(--text-dim); text-transform:uppercase;
+    padding:.4rem .8rem; text-align:left; border-bottom:1px solid var(--border);
+  }
+  .rebirth-ramp td { padding:.4rem .8rem; border-bottom:1px solid rgba(255,255,255,.04); }
+  .rebirth-ramp tr:last-child td { border-bottom:none; }
+
+  .role-table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  .role-table th {
+    font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:.1em;
+    color:var(--text-dim); text-transform:uppercase;
+    padding:.5rem .8rem; text-align:left; border-bottom:1px solid var(--border);
+  }
+  .role-table td { padding:.5rem .8rem; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:top; }
+  .role-table tr:last-child td { border-bottom:none; }
+  .role-label { font-family:'Cinzel',serif; font-size:.8rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+
+  .footer {
+    text-align:center; margin-top:2.5rem; padding-top:1.5rem;
+    border-top:1px solid var(--border); font-size:.82rem;
+    color:var(--text-dim); font-family:'Cinzel',serif; letter-spacing:.12em;
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="navbar-inner">
+  <span class="nav-raid-label">Flèche du Vide</span>
+  <ul class="nav-list">
+    <li class="nav-has-drop">
+      <a href="imperator-averzian.html" class="nav-link">
+        <span class="nav-num">1</span><span class="nav-name">Averzian ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="imperator-averzian.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vorasius-guide.html" class="nav-link">
+        <span class="nav-num">2</span><span class="nav-name">Vorasius ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vorasius-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vaelgor-ezzorak-guide.html" class="nav-link">
+        <span class="nav-num">3</span><span class="nav-name">Vaelgor &amp; Ezzorak ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vaelgor-ezzorak-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="fallen-king-salhadaar-guide.html" class="nav-link">
+        <span class="nav-num">4</span><span class="nav-name">Salhadaar ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="fallen-king-salhadaar-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="lightblinded-vanguard-guide.html" class="nav-link">
+        <span class="nav-num">5</span><span class="nav-name">Vanguard ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="lightblinded-vanguard-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>March on Quel'Danas</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="beloren.html" class="nav-link active">
+        <span class="nav-num">6</span><span class="nav-name">Belo'ren ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="beloren.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="midnight-falls.html" class="nav-link">
+        <span class="nav-num">7</span><span class="nav-name">L'ura ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="midnight-falls.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>Faille du Rêve</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="chimaerus-guide.html" class="nav-link">
+        <span class="nav-num">8</span><span class="nav-name">Chimaerus ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="chimaerus-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</nav>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="boss-name">BELO'REN, FILS D'AL'AR</div>
+    <div class="boss-sub">March on Quel'Danas · Boss 1 · 2 Phases</div>
+    <div class="tags">
+      <span class="tag tag-nm">NORMAL</span>
+      <span class="tag tag-hm">HÉROÏQUE</span>
+      <span class="tag tag-mm">MYTHIQUE</span>
+      <span class="tag tag-2p">2 PHASES</span>
+      <span class="tag tag-nobl">BL — PHASE OEUF UNIQUEMENT</span>
+    </div>
+  </div>
+
+  <!-- RÈGLE DES COULEURS -->
+  <div class="color-rule">
+    <div class="cr-col cr-lumiere">
+      <div class="cr-label">Plume de Lumière</div>
+      <div class="cr-desc">Réduit les dégâts Sacré · Doit gérer les mécaniques de Lumière · Peut interrompre les casts de Lumière · Peut soaker les orbes de Lumière</div>
+    </div>
+    <div class="cr-col cr-vide">
+      <div class="cr-label">Plume du Vide</div>
+      <div class="cr-desc">Réduit les dégâts d'Ombre · Doit gérer les mécaniques du Vide · Peut interrompre les casts du Vide · Peut soaker les orbes du Vide</div>
+    </div>
+  </div>
+
+  <div class="alert light" style="margin-bottom:1.6rem;">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Règle absolue :</strong> chaque joueur ne peut interagir qu'avec les mécaniques de <strong>sa propre couleur</strong>. Interrompre, soaker ou toucher la couleur opposée → dégâts lourds ou aucun effet. <strong>Les deux tanks ont toujours des couleurs opposées.</strong></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-label">PHASE 1 — Forme Phénix · Boucle répétée</div>
+
+  <!-- IMAGE 1 : positionnement général -->
+  <div class="img-block">
+    <div class="img-block-header">
+      <span style="font-size:1rem;">🗺️</span>
+      <span class="img-block-title">Positionnement — Phase 1 · Pull</span>
+    </div>
+    <div class="img-block-body">
+      <p class="img-caption">
+        Boss au centre · Raid groupé devant ·
+        2 tanks de chaque côté (couleurs opposées) ·
+        Heals (croix vertes) intégrés au raid
+      </p>
+    </div>
+  </div>
+
+  <!-- SOAKS - DISCIPLES -->
+  <section class="s-soak">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Disciples — Soaks & Adds</span>
+      <span class="section-badge">COULEUR OBLIGATOIRE</span>
+    </div>
+    <div class="section-body">
+      <p>Belo'ren cible un joueur et envoie un <strong>Disciple</strong> (Lumière ou Vide) foncer sur lui.</p>
+      <ul>
+        <li><span class="hl-light">TOUS</span> les joueurs de la même couleur que le Disciple <strong>se déplacent pour faire le soak ensemble.</strong></li>
+        <li>À l'impact : <strong>flaque Lumière / Vide au sol</strong> + un Disciple apparaît sous forme d'add.</li>
+        <li>Down l'add le plus vite possible — <span class="hl-red">seuls les joueurs de la même couleur peuvent l'attaquer et l'interrompre.</span></li>
+        <li>Quand l'add meurt : il se transforme en <strong>oeuf</strong>. Down l'oeuf immédiatement — s'il n'est pas tué dans les 15 secondes : l'add revient à <span class="hl-red">100% de vie</span> et inflige des dégâts sur tout le raid.</li>
+        <li>Les adds castent en continu — <strong>interrupt / CC / bump</strong> par les joueurs de la couleur correspondante.</li>
+      </ul>
+      <div class="alert void" style="margin-top:.8rem;">
+        <span class="alert-icon">⚠️</span>
+        <div>Si un add cast <strong>Void Eruption / Light Eruption</strong> sans être interrompu : <span class="hl-red">Fear sur l'ensemble du raid.</span> Assigner des interrupts par couleur avant le pull.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE 2 : soaks côtés -->
+  <div class="img-block">
+    <div class="img-block-header">
+      <span style="font-size:1rem;">🗺️</span>
+      <span class="img-block-title">Positionnement — Soaks Lumière & Vide (zones assignées)</span>
+    </div>
+    <div class="img-block-body">
+      <p class="img-caption">
+        <span style="color:var(--light-dim);">Zone Lumière</span> (gauche bas + droite haut) ·
+        <span style="color:var(--void-light);">Zone Vide</span> (droite bas + gauche haut) ·
+        Chaque couleur dépose ses flaques dans sa zone assignée
+      </p>
+    </div>
+  </div>
+
+  <!-- IMAGES MIROIRS -->
+  <section class="s-miroir">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Images miroirs — Interception (Infused Quills)</span>
+      <span class="section-badge">COULEUR OPPOSÉE</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Des joueurs sont ciblés par des <strong>images miroirs de la couleur opposée</strong> qui tirent un projectile vers eux.</li>
+        <li>Un joueur de la <strong>couleur opposée à l'image</strong> doit <strong>se placer entre l'image et la cible</strong> pour intercepter le projectile.</li>
+        <li>Si personne n'intercepte : la cible subit des dégâts importants de la couleur dont elle n'est pas protégée.</li>
+        <li><strong>MM uniquement :</strong> les projectiles infligent des dégâts dans un rayon de 6m à l'impact — l'intercepteur s'écarte du raid après l'interception.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- IMAGE 3 : plume = zone -->
+  <div class="img-block">
+    <div class="img-block-header">
+      <span style="font-size:1rem;">🗺️</span>
+      <span class="img-block-title">Règle de déplacement — Plume = Zone à rejoindre</span>
+    </div>
+    <div class="img-block-body">
+      <p class="img-caption">
+        <span style="color:var(--light-dim);">Plume de Lumière</span> → rejoindre la zone Lumière (gauche) ·
+        <span style="color:var(--void-light);">Plume du Vide</span> → rejoindre la zone du Vide (droite)
+      </p>
+    </div>
+  </div>
+
+  <!-- TANK — EDITS / CONES -->
+  <section class="s-tank">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Tanks — Edit de Lumière / Vide (cône) + Switch</span>
+      <span class="section-badge">TANK UNIQUEMENT</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Périodiquement, Belo'ren envoie des <strong>cônes de Lumière et de Vide</strong> vers ses tanks.</li>
+        <li>Le tank de la <strong>couleur correspondante doit être touché par le cône de sa couleur</strong>. Si raté : <span class="hl-red">+30% dégâts du boss pendant 30s (cumulable).</span></li>
+        <li>Les tanks <strong>switchent le boss</strong> après chaque Edit de Lumière / Vide.</li>
+        <li>Avant que Belo'ren s'envole (fin de P1) : il <strong>atterrit au centre</strong> dans une énorme zone. <span class="hl-red">S'écarter du centre immédiatement</span> — les dégâts sont inversement proportionnels à la distance.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ORBES -->
+  <section class="s-orb">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Orbes — Passage (Radiant Echoes)</span>
+      <span class="section-badge">COULEUR OBLIGATOIRE</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Des orbes de Lumière et de Vide traversent la salle depuis les bords.</li>
+        <li>Toucher une orbe de <strong>sa propre couleur</strong> = la détruire et créer un passage.</li>
+        <li><span class="hl-red">Toucher une orbe de la couleur opposée</span> = dégâts lourds + debuff +dégâts pris pendant 20s.</li>
+        <li>Coordonner qui touche quelle orbe selon les couleurs pour maintenir l'espace de déplacement.</li>
+        <li><strong>MM uniquement :</strong> les orbes explosent au contact de Belo'ren → dégâts raid. Ne pas laisser les orbes atteindre le boss.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABSORB HEAL -->
+  <section class="s-adds">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Eternal Burn — Absorb heal permanent</span>
+      <span class="section-badge">HEAL</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Belo'ren applique périodiquement de gros <strong>boucliers d'absorption</strong> sur les joueurs.</li>
+        <li>Les heals doivent soigner au travers des absorbs avant de pouvoir réellement remonter la vie.</li>
+        <li>Les stacks d'absorb s'accumulent — priorité heal constante tout au long du combat.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PHASE 2 — OEUF -->
+  <div class="phase-label" style="margin-top:2rem;">PHASE 2 — Oeuf · 30 secondes · Burn</div>
+
+  <section class="s-p2">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Phase Oeuf — Rebirth (30 secondes)</span>
+      <span class="section-badge">BL ICI · BURN</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li>Quand Belo'ren tombe à 0 PV : il plonge au centre (s'écarter), puis se transforme en <strong>oeuf pendant 30 secondes.</strong></li>
+        <li><strong>BL + tous les CDs DPS maintenant.</strong> L'oeuf doit mourir dans les 30 secondes.</li>
+        <li>Pendant la phase oeuf : des <strong>cônes de Lumière et de Vide tournent</strong> autour de l'oeuf. Les joueurs de chaque couleur doivent se placer dans la zone de leur couleur.</li>
+        <li>Si l'oeuf ne meurt pas à temps : Belo'ren <strong>renaît à pleine vie</strong> + dégâts sur le raid + <span class="hl-red">-10% d'efficacité des soins permanent</span> (Ashen Benediction, cumulable à chaque renaissance).</li>
+        <li>Pendant la phase oeuf : <strong>Burning Heart accélère</strong> (+50% fréquence) → dégâts raid intenses → <strong>gros CDs heal obligatoires.</strong></li>
+      </ul>
+
+      <table class="rebirth-ramp" style="margin-top:.9rem;">
+        <tr><th>Renaissance</th><th>Efficacité soins</th><th>Conséquence</th></tr>
+        <tr><td>1ère</td><td style="color:var(--orange);">-10%</td><td>Combat encore gérable</td></tr>
+        <tr><td>2ème</td><td style="color:var(--orange);">-20%</td><td>Pression heal sévère</td></tr>
+        <tr><td>3ème+</td><td style="color:var(--red-light);">-30%+</td><td>Wipe inévitable à terme</td></tr>
+      </table>
+
+      <div class="alert" style="margin-top:.8rem;">
+        <span class="alert-icon">⚠️</span>
+        <div>Après la 2ème renaissance : retour en P1 mais avec <strong>2 soaks simultanés</strong> (Lumière ET Vide en même temps). La complexité augmente à chaque cycle.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSUMÉ PAR RÔLE -->
+  <section class="s-raid" style="margin-top:2rem;">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <span class="section-title">Résumé par Rôle</span>
+    </div>
+    <div class="section-body" style="padding:0;">
+      <table class="role-table">
+        <tr><th>Rôle</th><th>Priorités</th></tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--red-light);">🛡️ TANKS</span></td>
+          <td>Couleurs opposées obligatoires · Switch sur Edit Lumière/Vide · Prendre le cône de sa couleur · S'écarter du centre à l'atterrissage · Prendre les orbes de sa couleur</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--green);">💚 HEALS</span></td>
+          <td>Gérer les absorbs heal (Eternal Burn) · CD heal sur les soaks Disciples · Gros CDs phase oeuf (Burning Heart accéléré) · Intercepter images miroirs si couleur correspondante</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--blue-light);">⚔️ DPS</span></td>
+          <td>Soak Disciples de sa couleur · Down add + oeuf immédiatement (15s) · Interrupt casts de sa couleur · Placer flaques dans sa zone · Prendre orbes de sa couleur · BL phase oeuf</td>
+        </tr>
+        <tr>
+          <td><span class="role-label" style="color:var(--gold-light);">👥 TOUT LE RAID</span></td>
+          <td>N'interagir qu'avec sa propre couleur · Intercepter images miroirs (couleur opposée) · S'écarter du centre à l'atterrissage · Se placer dans sa zone pendant la phase oeuf</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- POINTS CRITIQUES -->
+  <section class="s-wipe">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <span class="section-title">Points Critiques — Ne Pas Rater</span>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><span class="hl-red">Cône de couleur manqué par un tank = +30% dégâts boss (cumulable).</span> Deux ratés de suite = wipe progressif.</li>
+        <li><span class="hl-red">Oeuf non tué en 30s = renaissance</span> + -10% soins permanent. Irréversible. Chaque renaissance rend le combat plus difficile.</li>
+        <li><strong>Add non interrompu</strong> = Fear raid + oeuf qui revive à 100% si non killé dans les 15s.</li>
+        <li><strong>Orbe de couleur opposée touchée</strong> = dégâts lourds + debuff 20s. MM : explosion au contact du boss = dégâts raid.</li>
+        <li><strong>BL uniquement pendant la phase oeuf</strong> — ne pas le gaspiller sur la forme phénix (ne compte pas pour l'oeuf).</li>
+        <li>Après la 2ème phase oeuf : <strong>2 soaks simultanés en P1</strong>. Pré-assigner les groupes de soakers pour chaque couleur avant le pull.</li>
+        <li><span class="hl-red">S'écarter du centre à l'atterrissage</span> (fin de P1) — les dégâts sont massifs à courte portée.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    MARCH ON QUEL'DANAS · SAISON 1 MIDNIGHT · BOSS 1 / 2 — Guide Raid
+  </div>
+
+</div>
+</body>
+</html>

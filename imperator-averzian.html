@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="navbar_new.css">
+<title>Imperator Averzian — Guide de Guilde | VS/DR/MQD</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════
+     GUIDE RAID — STYLE DÉFINITIF v1.0
+     Equilibré · 17px · Sections bien séparées
+  ═══════════════════════════════════════════ */
+  :root {
+    /* Palette void */
+    --void-black:       #080a0f;
+    --void-deep:        #0d1117;
+    --void-panel:       #121a26;
+    --void-panel-alt:   #0f1620;
+    --void-border:      #1e2d42;
+    --void-border-soft: #162030;
+    --void-purple:      #6b21e8;
+    --void-purple-glow: #8b5cf6;
+    --void-blue:        #1d4ed8;
+    --void-blue-light:  #3b82f6;
+    --void-cyan-light:  #22d3ee;
+    /* Couleurs sémantiques */
+    --gold:             #d97706;
+    --gold-light:       #fbbf24;
+    --gold-bright:      #fcd34d;
+    --red-danger:       #dc2626;
+    --red-light:        #ef4444;
+    --green-ok:         #16a34a;
+    --green-light:      #22c55e;
+    --orange-light:     #fb923c;
+    /* Texte */
+    --text-primary:     #e2e8f0;
+    --text-secondary:   #94a3b8;
+    --text-muted:       #475569;
+    --text-gold:        #fcd34d;
+    /* Rôles */
+    --tank-color:       #3b82f6;
+    --healer-color:     #22c55e;
+    --dps-color:        #ef4444;
+    --all-color:        #a78bfa;
+    /* Espacement — clés du style */
+    --space-xs:   0.4rem;
+    --space-sm:   0.75rem;
+    --space-md:   1.25rem;
+    --space-lg:   2rem;
+    --space-xl:   3rem;
+    --space-section: 3rem;   /* entre grandes sections */
+    --space-block:   1.5rem; /* entre blocs mécaniques */
+    --space-inner:   1.1rem; /* padding intérieur des cartes */
+    /* Typographie */
+    --font-body:    'Rajdhani', sans-serif;
+    --font-title:   'Cinzel', serif;
+    --font-display: 'Cinzel Decorative', serif;
+    --size-base:    17px;
+    --size-sm:      0.88rem;
+    --size-xs:      0.78rem;
+    --lh-base:      1.75;
+    --lh-tight:     1.5;
+  }
+
+  /* ─── RESET ─── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--void-black);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+    line-height: var(--lh-base);
+    min-height: 100vh;
+      padding:0 1rem 4rem;
+  position: relative;
+  z-index: 0;
+  }
+
+ 
+  /* ═══════════════════════════════════════════
+     HEADER
+  ═══════════════════════════════════════════ */
+    .header {
+  text-align:center; padding:2.5rem 1rem 2rem;
+  border-bottom:1px solid var(--border); margin-bottom:2rem; position:relative;
+  z-index: 0;
+}
+  .header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%,
+      rgba(212,192,96,.12) 0%, rgba(123,94,167,.1) 50%, transparent 70%);
+    pointer-events:none;
+  }
+  .page-header {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.32) saturate(1.4);
+    z-index: 0;
+  }
+  .header-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(8,10,15,0.15) 0%,
+      rgba(8,10,15,0.05) 35%,
+      rgba(8,10,15,0.9)  100%
+    );
+    z-index: 1;
+  }
+  .header-content { position: relative; z-index: 2; }
+
+  .raid-label {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.3em;
+    color: var(--void-cyan-light);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 20px rgba(34,211,238,0.5);
+  }
+  .boss-number {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(107,33,232,0.7), rgba(29,78,216,0.7));
+    border: 1px solid rgba(139,92,246,0.4);
+    color: white;
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .boss-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--text-gold);
+    text-shadow:
+      0 0 30px rgba(252,211,77,0.6),
+      0 0 60px rgba(107,33,232,0.4),
+      0 2px 6px rgba(0,0,0,0.9);
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+  }
+  .boss-subtitle {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+
+  /* ═══════════════════════════════════════════
+     LAYOUT PRINCIPAL
+  ═══════════════════════════════════════════ */
+  .main-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: var(--space-lg) 1.75rem var(--space-xl);
+  }
+
+  /* ═══════════════════════════════════════════
+     SÉPARATEURS DE SECTION
+     Espacements généreux entre grandes sections
+  ═══════════════════════════════════════════ */
+  .section-wrap {
+    margin-top: var(--space-section);
+  }
+  .section-wrap:first-child {
+    margin-top: var(--space-lg);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: var(--space-md);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--void-border);
+  }
+  .section-header .icon { width: 26px; height: 26px; flex-shrink: 0; }
+  .section-title {
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--void-border), transparent);
+  }
+
+  /* ═══════════════════════════════════════════
+     CONCEPT BOX
+  ═══════════════════════════════════════════ */
+  .concept-box {
+    background: linear-gradient(135deg, rgba(107,33,232,0.1), rgba(29,78,216,0.07));
+    border: 1px solid rgba(139,92,246,0.3);
+    border-left: 3px solid var(--void-purple-glow);
+    border-radius: 4px;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--size-base);
+    color: var(--text-primary);
+    line-height: var(--lh-base);
+  }
+  .concept-box strong { color: var(--text-gold); font-weight: 600; }
+
+  /* ═══════════════════════════════════════════
+     NOTES DE GUILDE
+  ═══════════════════════════════════════════ */
+  .guild-notes {
+    background: linear-gradient(135deg, rgba(34,197,94,0.05), rgba(22,163,74,0.02));
+    border: 1px solid rgba(34,197,94,0.22);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .guild-notes-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem var(--space-md);
+    background: rgba(34,197,94,0.09);
+    border-bottom: 1px solid rgba(34,197,94,0.18);
+  }
+  .gn-dot {
+    width: 22px; height: 22px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 900; color: #000;
+    flex-shrink: 0;
+  }
+  .guild-notes-title {
+    font-family: var(--font-title);
+    font-size: var(--size-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-light);
+  }
+  .guild-notes-body {
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    font-size: var(--size-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-base);
+  }
+  .guild-notes-body strong { color: var(--text-primary); font-weight: 600; }
+  .guild-notes-body .highlight { color: var(--gold-light); font-weight: 600; }
+  .guild-notes-body .danger { color: var(--red-light); font-weight: 600; }
+
+  /* BL badge */
+  .bl-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #92400e, #d97706);
+    color: #fff8e7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(217,119,6,0.4);
+    vertical-align: middle;
+  }
+
+  /* Groupes soak */
+  .soak-groups {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-top: var(--space-xs);
+  }
+  .soak-group {
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    font-size: var(--size-sm);
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+  .soak-group span { color: var(--void-blue-light); font-weight: 700; }
+
+  /* Cases prioritaires */
+  .cases-wrap { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .cases-grid {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .case-badge {
+    width: 36px; height: 36px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+    font-family: var(--font-title);
+  }
+  .case-priority {
+    background: rgba(220,38,38,0.2);
+    border: 2px solid var(--red-light);
+    color: var(--red-light);
+  }
+  .case-normal {
+    background: rgba(71,85,105,0.25);
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+  }
+  .cases-legend {
+    font-size: var(--size-sm);
+    color: var(--text-muted);
+  }
+  .cases-legend span { color: var(--red-light); }
+
+
+/* ── LISTES ── */
+  p { margin-bottom:.65rem; } p:last-child { margin-bottom:0; }
+  ul { list-style:none; padding:0; }
+  ul li {
+    padding:.3rem 0 .3rem 1.4rem; position:relative;
+    border-bottom:1px solid rgba(255,255,255,.03);
+  }
+  ul li:last-child { border-bottom:none; }
+  ul li::before { content:'▸'; position:absolute; left:0; color:var(--dream); font-size:.8rem; top:.45rem; }
+  strong { color:var(--white); font-weight:600; }
+  .hl-red    { color:var(--red-light);    font-weight:600; }
+  .hl-gold   { color:var(--gold-light);   font-weight:600; }
+  .hl-blue   { color:var(--blue-light);   font-weight:600; }
+  .hl-green  { color:var(--green);        font-weight:600; }
+  .hl-void   { color:var(--dream-light);  font-weight:600; }
+  .hl-orange { color:var(--orange);       font-weight:600; }
+  .hl-teal   { color:var(--teal);         font-weight:600; }
+
+
+  /* Liste mécaniques */
+  .meca-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 0;
+    list-style: none;
+  }
+  .meca-list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: var(--size-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-tight);
+  }
+  .meca-list li::before {
+    content: '▸';
+    color: var(--void-purple-glow);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+  }
+  .meca-list li strong { color: var(--text-primary); font-weight: 600; }
+  .meca-list li .val { color: var(--gold-light); font-weight: 600; }
+  .meca-list li .danger { color: var(--red-light); font-weight: 600; }
+
+  /* Alerte ligne */
+  .alert-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: var(--size-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-tight);
+  }
+  .alert-line .icon-warn { color: var(--gold); flex-shrink: 0; }
+  .alert-line.alert-danger { color: var(--red-light); font-weight: 600; }
+
+  /* Cartes rôle */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+  .role-card {
+    border-radius: 5px;
+    padding: var(--space-md);
+    line-height: var(--lh-base);
+  }
+  .role-card-tank   { background: rgba(59,130,246,0.07);  border: 1px solid rgba(59,130,246,0.22);  border-top: 2px solid var(--tank-color); }
+  .role-card-healer { background: rgba(34,197,94,0.07);   border: 1px solid rgba(34,197,94,0.22);   border-top: 2px solid var(--healer-color); }
+  .role-card-dps    { background: rgba(239,68,68,0.07);   border: 1px solid rgba(239,68,68,0.22);   border-top: 2px solid var(--dps-color); }
+  .role-card-label {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+  }
+  .role-card-tank   .role-card-label { color: var(--tank-color); }
+  .role-card-healer .role-card-label { color: var(--healer-color); }
+  .role-card-dps    .role-card-label { color: var(--dps-color); }
+  .role-card ul {
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: var(--size-sm);
+    color: var(--text-secondary);
+  }
+  .role-card li { line-height: var(--lh-tight); }
+
+  /* Block Mythique dans guild notes */
+  .mythic-block {
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.22);
+    border-left: 3px solid var(--red-light);
+    border-radius: 0 5px 5px 0;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .mythic-block-title {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .mythic-block-title::before { content: '◆'; }
+
+  /* ═══════════════════════════════════════════
+     SCHÉMA SALLE
+  ═══════════════════════════════════════════ */
+  .schema-container {
+    background: var(--void-panel);
+    border: 1px solid var(--void-border);
+    border-radius: 6px;
+    padding: var(--space-lg);
+  }
+  .schema-label-title {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-md);
+  }
+  .schema-main {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .schema-main img {
+    width: 100%; display: block;
+    border-radius: 4px; opacity: 0.88;
+  }
+  .schema-overlay {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .schema-legend {
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-md);
+  }
+  .schema-legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: var(--size-sm); color: var(--text-muted);
+  }
+  .legend-dot-red  { width:14px; height:14px; border-radius:2px; border:2px solid var(--red-light); background:rgba(220,38,38,0.2); }
+  .legend-dot-grey { width:14px; height:14px; border-radius:2px; border:1px solid var(--text-muted); background:rgba(71,85,105,0.2); }
+
+  /* Mini schémas wipe */
+  .wipe-examples {
+    display: flex;
+    gap: var(--space-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--void-border-soft);
+  }
+  .wipe-item { text-align: center; }
+  .wipe-label {
+    font-size: var(--size-sm);
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+  }
+  .wipe-label.good { color: var(--green-light); }
+  .wipe-label.bad  { color: var(--red-light); }
+
+  /* ═══════════════════════════════════════════
+     ONGLETS DIFFICULTÉ
+  ═══════════════════════════════════════════ */
+  .diff-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--void-border);
+    margin-bottom: 0;
+  }
+  .diff-tab {
+    padding: 0.6rem 1.6rem;
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.18s;
+    position: relative;
+    bottom: -2px;
+  }
+  .diff-tab:hover { color: var(--text-secondary); background: rgba(255,255,255,0.02); }
+  .diff-tab.act-n { color: var(--green-light);  border-color: var(--void-border); border-bottom-color: var(--void-panel); background: var(--void-panel); }
+  .diff-tab.act-h { color: var(--gold-light);   border-color: var(--void-border); border-bottom-color: var(--void-panel); background: var(--void-panel); }
+  .diff-tab.act-m { color: var(--red-light);    border-color: var(--void-border); border-bottom-color: var(--void-panel); background: var(--void-panel); }
+
+  .diff-content { display: none; }
+  .diff-content.active {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-block);
+    padding: var(--space-lg) 0;
+    background: var(--void-panel);
+    border: 1px solid var(--void-border);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  /* Intro difficulté */
+  .diff-intro {
+    padding: var(--space-md) var(--space-md);
+    border-radius: 4px;
+    font-size: var(--size-base);
+    line-height: var(--lh-base);
+  }
+  .diff-intro-n { background: rgba(22,163,74,0.07);  border: 1px solid rgba(22,163,74,0.2);  border-left: 3px solid var(--green-light); }
+  .diff-intro-h { background: rgba(217,119,6,0.07);  border: 1px solid rgba(217,119,6,0.2);  border-left: 3px solid var(--gold-light); }
+  .diff-intro-m { background: rgba(220,38,38,0.07);  border: 1px solid rgba(220,38,38,0.2);  border-left: 3px solid var(--red-light); }
+  .diff-intro strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ═══════════════════════════════════════════
+     CARTES DE MÉCANIQUES
+     Bien séparées, aérées
+  ═══════════════════════════════════════════ */
+  .ability-card {
+    background: var(--void-panel-alt);
+    border: 1px solid var(--void-border);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .ability-card:hover { border-color: rgba(139,92,246,0.35); }
+
+  .ability-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem var(--space-inner);
+    background: rgba(255,255,255,0.025);
+    border-bottom: 1px solid var(--void-border-soft);
+  }
+  .ability-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.55rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .tag-dodge    { background: rgba(234,88,12,0.18);  color: var(--orange-light);       border: 1px solid rgba(234,88,12,0.3); }
+  .tag-soak     { background: rgba(29,78,216,0.18);  color: var(--void-blue-light);    border: 1px solid rgba(29,78,216,0.3); }
+  .tag-tank     { background: rgba(220,38,38,0.18);  color: var(--red-light);          border: 1px solid rgba(220,38,38,0.3); }
+  .tag-raid     { background: rgba(107,33,232,0.18); color: var(--void-purple-glow);   border: 1px solid rgba(107,33,232,0.3); }
+  .tag-pos      { background: rgba(8,145,178,0.18);  color: var(--void-cyan-light);    border: 1px solid rgba(8,145,178,0.3); }
+  .tag-kick     { background: rgba(22,163,74,0.18);  color: var(--green-light);        border: 1px solid rgba(22,163,74,0.3); }
+  .tag-meca     { background: rgba(217,119,6,0.18);  color: var(--gold-light);         border: 1px solid rgba(217,119,6,0.3); }
+  .tag-wipe     { background: rgba(220,38,38,0.3);   color: #ff8888;                   border: 1px solid rgba(220,38,38,0.5); }
+  .tag-new-m    { background: rgba(220,38,38,0.18);  color: var(--red-light);          border: 1px solid rgba(220,38,38,0.35); }
+  .tag-modif    { background: rgba(217,119,6,0.18);  color: var(--gold-light);         border: 1px solid rgba(217,119,6,0.3); }
+
+  .ability-name {
+    font-family: var(--font-title);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .ability-body {
+    padding: var(--space-inner);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: var(--size-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-base);
+  }
+  .ability-body strong { color: var(--text-primary); font-weight: 600; }
+  .ability-body .hl    { color: var(--gold-light); font-weight: 600; }
+  .ability-body .danger { color: var(--red-light); font-weight: 600; }
+  .ability-body .safe  { color: var(--green-light); font-weight: 600; }
+
+  /* Action box */
+  .action-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(252,211,77,0.05);
+    border-left: 2px solid var(--gold);
+    padding: 0.5rem 0.9rem;
+    border-radius: 0 3px 3px 0;
+    font-size: var(--size-sm);
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: var(--lh-tight);
+  }
+  .action-box::before { content: '▸'; opacity: 0.7; flex-shrink: 0; }
+
+  /* Role pills dans une carte */
+  .card-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: var(--space-xs);
+  }
+  .card-role-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .role-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.65rem;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    white-space: nowrap;
+  }
+  .rp-tank   { background: rgba(59,130,246,0.14);  color: var(--tank-color);   border: 1px solid rgba(59,130,246,0.3); }
+  .rp-healer { background: rgba(34,197,94,0.14);   color: var(--healer-color); border: 1px solid rgba(34,197,94,0.3); }
+  .rp-dps    { background: rgba(239,68,68,0.14);   color: var(--dps-color);    border: 1px solid rgba(239,68,68,0.3); }
+  .rp-all    { background: rgba(167,139,250,0.14); color: var(--all-color);    border: 1px solid rgba(167,139,250,0.3); }
+  .role-desc { font-size: var(--size-sm); color: var(--text-secondary); line-height: var(--lh-tight); }
+
+  /* Tip box */
+  .tip-box {
+    background: rgba(8,145,178,0.06);
+    border: 1px solid rgba(34,211,238,0.18);
+    border-left: 3px solid var(--void-cyan-light);
+    border-radius: 0 4px 4px 0;
+    padding: 0.85rem var(--space-inner);
+    font-size: var(--size-sm);
+    color: var(--text-secondary);
+    line-height: var(--lh-base);
+  }
+  .tip-box::before { content: '💡 '; }
+
+  /* Ordre opérations */
+  .ops-block {
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.22);
+    border-left: 3px solid var(--red-light);
+    border-radius: 0 5px 5px 0;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .ops-title {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .ops-title::before { content: '◆'; }
+  .ops-list {
+    padding-left: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: var(--size-base);
+    color: var(--text-secondary);
+    line-height: var(--lh-tight);
+  }
+  .ops-list li { line-height: var(--lh-base); }
+  .ops-list strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ═══════════════════════════════════════════
+     DIVERGENCES
+  ═══════════════════════════════════════════ */
+  .divergence-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .div-card {
+    background: rgba(217,119,6,0.06);
+    border: 1px solid rgba(217,119,6,0.22);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 5px 5px 0;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: var(--size-sm);
+    color: var(--text-secondary);
+    line-height: var(--lh-base);
+  }
+  .div-title {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .div-title::before { content: '⚠'; }
+  .source-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.1rem 0.45rem;
+    border-radius: 2px;
+    margin: 0 2px;
+    vertical-align: middle;
+  }
+  .src-mt      { background: rgba(139,92,246,0.18); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.3); }
+  .src-method  { background: rgba(59,130,246,0.18);  color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+  .src-cruella { background: rgba(236,72,153,0.18);  color: #f9a8d4; border: 1px solid rgba(236,72,153,0.3); }
+  .src-dlobo   { background: rgba(34,197,94,0.18);   color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+  .src-twitch  { background: rgba(145,70,255,0.18);  color: #c084fc; border: 1px solid rgba(145,70,255,0.3); }
+  .src-guilde  { background: rgba(251,191,36,0.18);  color: #fcd34d; border: 1px solid rgba(251,191,36,0.3); }
+
+  /* ═══════════════════════════════════════════
+     TABLEAU RÉSUMÉ
+  ═══════════════════════════════════════════ */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--size-sm);
+  }
+  .summary-table th {
+    font-family: var(--font-title);
+    font-size: var(--size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--void-border);
+    background: rgba(255,255,255,0.02);
+  }
+  .summary-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    color: var(--text-secondary);
+    line-height: var(--lh-base);
+  }
+  .summary-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .summary-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: var(--size-sm);
+  }
+  .badge-n { display:inline-block; font-size:0.63rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:2px; background:rgba(22,163,74,0.18);  color:var(--green-light); border:1px solid rgba(22,163,74,0.3);  margin-right:2px; }
+  .badge-h { display:inline-block; font-size:0.63rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:2px; background:rgba(217,119,6,0.18);  color:var(--gold-light);  border:1px solid rgba(217,119,6,0.3);  margin-right:2px; }
+  .badge-m { display:inline-block; font-size:0.63rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:2px; background:rgba(220,38,38,0.18);  color:var(--red-light);   border:1px solid rgba(220,38,38,0.3);  margin-right:2px; }
+
+  /* ═══════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════ */
+  .page-footer {
+    text-align: center;
+    padding: var(--space-lg) 2rem;
+    font-size: var(--size-xs);
+    color: var(--text-muted);
+    border-top: 1px solid var(--void-border);
+    margin-top: var(--space-xl);
+    letter-spacing: 0.04em;
+    line-height: 2;
+  }
+  code {
+    font-family: monospace;
+    background: rgba(255,255,255,0.06);
+    padding: 0.1rem 0.35rem;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    color: var(--void-cyan-light);
+  }
+
+  @media (max-width: 640px) {
+    .diff-tabs { flex-wrap: wrap; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .wipe-examples { gap: var(--space-md); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+<nav class="navbar">
+<div class="navbar-inner">
+  <span class="nav-raid-label">Flèche du Vide</span>
+  <ul class="nav-list">
+    <li class="nav-has-drop">
+      <a href="imperator-averzian.html" class="nav-link active">
+        <span class="nav-num">1</span><span class="nav-name">Averzian ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="imperator-averzian.html">Stratégie</a></li>
+        <li><a href="meca-viewer_averzian.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vorasius-guide.html" class="nav-link">
+        <span class="nav-num">2</span><span class="nav-name">Vorasius ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vorasius-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_voracius.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="vaelgor-ezzorak-guide.html" class="nav-link">
+        <span class="nav-num">3</span><span class="nav-name">Vaelgor &amp; Ezzorak ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="vaelgor-ezzorak-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vaelgor.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="fallen-king-salhadaar-guide.html" class="nav-link">
+        <span class="nav-num">4</span><span class="nav-name">Salhadaar ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="fallen-king-salhadaar-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_salhadaar.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="lightblinded-vanguard-guide.html" class="nav-link">
+        <span class="nav-num">5</span><span class="nav-name">Vanguard ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="lightblinded-vanguard-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_vanguard.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>March on Quel'Danas</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="beloren.html" class="nav-link">
+        <span class="nav-num">6</span><span class="nav-name">Belo'ren ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="beloren.html">Stratégie</a></li>
+        <li><a href="beloren.html">Compétences</a></li>
+      </ul>
+    </li>
+    <li class="nav-has-drop">
+      <a href="midnight-falls.html" class="nav-link">
+        <span class="nav-num">7</span><span class="nav-name">L'ura ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="midnight-falls.html">Stratégie</a></li>
+        <li><a href="midnight-falls.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-sep"></div>
+  <div class="nav-raid-sep"><span>Faille du Rêve</span></div>
+  <ul class="nav-list" style="flex:0 0 auto;">
+    <li class="nav-has-drop">
+      <a href="chimaerus-guide.html" class="nav-link">
+        <span class="nav-num">8</span><span class="nav-name">Chimaerus ▾</span>
+      </a>
+      <ul class="nav-dropdown">
+        <li><a href="chimaerus-guide.html">Stratégie</a></li>
+        <li><a href="meca-viewer_chimaerus.html">Compétences</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</nav>
+<!-- ═══ HEADER ═══ -->
+<header class="page-header">
+  <img class="header-bg" src="imperator-averzian-custom.png">
+  <div class="header-overlay"></div>
+  <div class="header-content">
+    <div class="raid-label">Void Spire / Dreamrift / Midnight Queen's Domain · Saison 1</div>
+    <div class="boss-number">Boss #1 — Flèche du Vide</div>
+    <h1 class="boss-title">Imperator Averzian</h1>
+    <div class="boss-subtitle">Guide de Guilde · Toutes Difficultés · Focus Mythique</div>
+  </div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main-container">
+
+  <!-- ── CONCEPT ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11" stroke="#8b5cf6" stroke-width="1.5"/><path d="M13 6v7l4.5 2.5" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="section-title">Concept du Combat</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="concept-box">
+      <strong>Morpion de la mort.</strong> La salle est divisée en <strong>9 cases</strong> (grille 3×3). Averzian tente de revendiquer 3 cases adjacentes (ligne, colonne ou diagonale). Si c'est le cas, <span style="color:var(--red-light)">c'est un wipe inévitable</span>. À chaque vague, 3 Abyssal Voidshapers émergent — vous ne pouvez en neutraliser que <strong>2 sur 3</strong>. Le boss doit être tué avant la 5e vague où l'enrage devient inévitable.
+    </div>
+  </div>
+
+  <!-- ── NOTES DE GUILDE ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><path d="M4 6h18M4 10h18M4 14h12" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/><circle cx="19" cy="17" r="5" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="1.5"/><path d="M17 17l1.5 1.5L21 15" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="section-title">Notes de Guilde</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="guild-notes">
+      <div class="guild-notes-header">
+        <div class="gn-dot">G</div>
+        <span class="guild-notes-title">Stratégie Officielle — Normal &amp; Héroïque</span>
+      </div>
+      <div class="guild-notes-body">
+
+        <div>
+          <span class="bl-badge">BL au pull</span>&ensp;Boss en <strong>1 phase</strong>. Jeu de morpion — si 3 zones alignées → wipe.
+        </div>
+
+        <div>
+          <p style="margin-bottom:0.6rem;"><strong>Gestion des soaks Umbral Collapse :</strong></p>
+          <p>3 zones apparaissent avec un <strong>Gardien de Porte Abyssal</strong>. Les tanks sont ciblés par un cercle soak à placer sur les zones pour les éliminer en un coup. 2 soaks par vague, divisés en groupes :</p>
+          <div class="soak-groups" style="margin-top:0.75rem;">
+            <div class="soak-group"><span>Groupe 1 &amp; 3</span> &nbsp;→&nbsp; 1er soak</div>
+            <div class="soak-group"><span>Groupe 2 &amp; 4</span> &nbsp;→&nbsp; 2e soak</div>
+          </div>
+        </div>
+
+        <div class="cases-wrap">
+          <strong>Cases prioritaires à ne jamais laisser se remplir :</strong>
+          <div class="cases-grid">
+            <div class="case-badge case-normal">1</div>
+            <div class="case-badge case-priority">2</div>
+            <div class="case-badge case-normal">3</div>
+            <div class="case-badge case-priority">4</div>
+            <div class="case-badge case-priority">5</div>
+            <div class="case-badge case-priority">6</div>
+            <div class="case-badge case-normal">7</div>
+            <div class="case-badge case-priority">8</div>
+            <div class="case-badge case-normal">9</div>
+          </div>
+          <div class="cases-legend">Cases <span>rouges</span> = priorité absolue à défendre · Coins (1/3/7/9) = sacrifiables</div>
+        </div>
+
+        <div>
+          <p>Une fois 2 zones sont éliminées, la zone restante fait spawn un <strong>mini-boss</strong> qui invoque des petits adds.</p>
+        </div>
+
+        <div class="alert-line">
+          <span class="icon-warn">⚠</span>
+          <span>Le tank ayant le plus de stacks devra tank les adds le plus loin du boss et des portails.</span>
+        </div>
+
+        <div class="alert-line alert-danger">
+          <span class="icon-warn">⚠</span>
+          <span>Si les adds sont à moins de 10m du boss : <strong>−90% dégâts subis / +75% dégâts infligés</strong> → les DPS ne peuvent plus les tuer efficacement.</span>
+        </div>
+
+        <div>
+          <p style="margin-bottom:0.6rem;"><strong>Autres mécaniques à gérer :</strong></p>
+          <ul class="meca-list">
+            <li><strong>Chute du vide</strong> — zones de vide qui tombent au sol → esquiver</li>
+            <li><strong>Courroux de l'oubli</strong> — lames qui se dirigent vers les joueurs → esquiver</li>
+            <li><strong>Désolation</strong> — mini soaks : <span class="val">220k dégâts à soak par 4/5 personnes</span>. Si non soaké : <span class="danger">270k sur TOUT LE RAID</span></li>
+          </ul>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-card role-card-tank">
+            <div class="role-card-label">⚔ Tank</div>
+            <ul>
+              <li>Positionnement des soaks sur les Voidshapers</li>
+              <li>Swap à chaque soak (Blackening Wounds)</li>
+              <li>Gerer mini-boss + petits adds loin du boss et des portails</li>
+              <li>Garder le boss à +10m des portails et des adds</li>
+            </ul>
+          </div>
+          <div class="role-card role-card-healer">
+            <div class="role-card-label">✚ Soigneur</div>
+            <ul>
+              <li>CD de heal lors des soaks Umbral Collapse</li>
+              <li>Dispel des DoTs</li>
+              <li>Esquiver les AoE</li>
+              <li>Participer aux soaks (Désolation)</li>
+            </ul>
+          </div>
+          <div class="role-card role-card-dps">
+            <div class="role-card-label">⚡ DPS</div>
+            <ul>
+              <li>Focus adds au spawn (hors portée boss)</li>
+              <li>Esquiver les AoE</li>
+              <li>Participer aux soaks (Umbral Collapse &amp; Désolation)</li>
+              <li>Interrompre Pitch Bulwark sur les Éthériens</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mythic-block">
+          <div class="mythic-block-title">Modifications Mythique</div>
+          <ul class="meca-list">
+            <!-- <li>Les mini-boss sont désormais <strong>insensibles au soak / OS</strong> — placer le soak dessus <em>puis</em> DPS jusqu'au down</li> -->
+            <li>À <strong>35% PV</strong>, les adds se déplacent vers la zone du vide la plus proche pour se soigner → les tuer avant ce seuil ou intercepter</li>
+            <li>Système de <strong>Cosmic Shell</strong> (2 stacks) : dispel en position requis avant chaque soak</li>
+            <li>Nouvel add avec <strong>kick</strong> à assigner</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCHÉMA SALLE ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><rect x="3" y="3" width="20" height="20" rx="2" stroke="#22d3ee" stroke-width="1.5"/><line x1="9.67" y1="3" x2="9.67" y2="23" stroke="#22d3ee" stroke-width="1" opacity="0.5"/><line x1="16.33" y1="3" x2="16.33" y2="23" stroke="#22d3ee" stroke-width="1" opacity="0.5"/><line x1="3" y1="9.67" x2="23" y2="9.67" stroke="#22d3ee" stroke-width="1" opacity="0.5"/><line x1="3" y1="16.33" x2="23" y2="16.33" stroke="#22d3ee" stroke-width="1" opacity="0.5"/></svg>
+      <span class="section-title">Schéma de la Salle</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="schema-container">
+      <div class="schema-label-title">Vue de dessus — Cases prioritaires surlignées</div>
+      <div class="schema-main">
+      <img src="numbers_color_valide.png">
+        
+      </div>
+      <div class="schema-legend">
+        <div class="schema-legend-item"><div class="legend-dot-red"></div> Cases prioritaires (2/4/5/6/8)</div>
+        <div class="schema-legend-item"><div class="legend-dot-grey"></div> Cases sacrifiables (1/3/7/9)</div>
+      </div>
+      <div class="wipe-examples">
+        <div class="wipe-item">
+          <svg width="130" height="130" viewBox="0 0 130 130"><rect width="130" height="130" rx="4" fill="#0d1117"/>
+            <line x1="44" y1="7" x2="44" y2="123" stroke="#1e2d42" stroke-width="1.5"/><line x1="86" y1="7" x2="86" y2="123" stroke="#1e2d42" stroke-width="1.5"/>
+            <line x1="7" y1="44" x2="123" y2="44" stroke="#1e2d42" stroke-width="1.5"/><line x1="7" y1="86" x2="123" y2="86" stroke="#1e2d42" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="13" fill="rgba(107,33,232,0.25)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <circle cx="107" cy="107" r="13" fill="rgba(107,33,232,0.25)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <circle cx="107" cy="25" r="13" fill="rgba(107,33,232,0.25)" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="65" y="72" fill="#22c55e" font-size="24" text-anchor="middle">✓</text>
+          </svg>
+          <div class="wipe-label good">Coins sacrifiés — OK</div>
+        </div>
+        <div class="wipe-item">
+          <svg width="130" height="130" viewBox="0 0 130 130"><rect width="130" height="130" rx="4" fill="#0d1117"/>
+            <line x1="44" y1="7" x2="44" y2="123" stroke="#1e2d42" stroke-width="1.5"/><line x1="86" y1="7" x2="86" y2="123" stroke="#1e2d42" stroke-width="1.5"/>
+            <line x1="7" y1="44" x2="123" y2="44" stroke="#1e2d42" stroke-width="1.5"/><line x1="7" y1="86" x2="123" y2="86" stroke="#1e2d42" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="65" cy="25" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="107" cy="25" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <line x1="12" y1="25" x2="118" y2="25" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="65" y="88" fill="#ef4444" font-size="24" text-anchor="middle">✗</text>
+            <text x="65" y="108" fill="#ef4444" font-size="10" text-anchor="middle" font-family="Rajdhani,sans-serif">LIGNE — WIPE</text>
+          </svg>
+          <div class="wipe-label bad">Ligne horizontale</div>
+        </div>
+        <div class="wipe-item">
+          <svg width="130" height="130" viewBox="0 0 130 130"><rect width="130" height="130" rx="4" fill="#0d1117"/>
+            <line x1="44" y1="7" x2="44" y2="123" stroke="#1e2d42" stroke-width="1.5"/><line x1="86" y1="7" x2="86" y2="123" stroke="#1e2d42" stroke-width="1.5"/>
+            <line x1="7" y1="44" x2="123" y2="44" stroke="#1e2d42" stroke-width="1.5"/><line x1="7" y1="86" x2="123" y2="86" stroke="#1e2d42" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="65" cy="65" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="107" cy="107" r="13" fill="rgba(220,38,38,0.25)" stroke="#ef4444" stroke-width="1.5"/>
+            <line x1="15" y1="15" x2="115" y2="115" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="65" y="108" fill="#ef4444" font-size="10" text-anchor="middle" font-family="Rajdhani,sans-serif">DIAGONALE — WIPE</text>
+          </svg>
+          <div class="wipe-label bad">Diagonale</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MÉCANIQUES PAR DIFFICULTÉ ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><path d="M13 3l2.5 6.5H22l-5.5 4 2.5 6.5L13 16l-6 4 2.5-6.5L4 9.5h6.5z" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="section-title">Mécaniques par Difficulté</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="diff-tabs">
+      <button class="diff-tab act-n" onclick="switchDiff('n',this)">Normal</button>
+      <button class="diff-tab" onclick="switchDiff('h',this)">Héroïque</button>
+      <button class="diff-tab" onclick="switchDiff('m',this)">Mythique</button>
+    </div>
+
+    <!-- NORMAL -->
+    <div id="diff-n" class="diff-content active">
+      <div class="diff-intro diff-intro-n">
+        Combat de base. Focus morpion + soaks + tank swap. Toutes les mécaniques décrites dans les notes de guilde s'appliquent.
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-meca">Mécanique principale</span><span class="ability-name">Shadow's Advance — Vague de Voidshapers</span></div>
+        <div class="ability-body">
+          <p>3 <strong>Gardiens de Porte Abyssaux</strong> se déplacent vers 3 cases. Immunisés à 99% jusqu'à Umbral Collapse. <span class="danger">2 sur 3 neutralisables seulement.</span> Choisir la case à sacrifier (priorité aux coins 1/3/7/9).</p>
+          <div class="action-box">Désigner les 2 Voidshapers à OS — Raid Leader annonce la case à sacrifier</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-all">Tout le monde</span><span class="role-desc">Décision collective avant chaque vague.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-soak">Soak</span><span class="ability-name">Umbral Collapse — Cercle de soak</span></div>
+        <div class="ability-body">
+          <p>Cercle de soak sur le tank à placer sur un Voidshaper ciblé pour retirer son immunité et l'OS. <strong>2 soaks par vague</strong> tous le monde dans les 2 soaks</p>
+          <div class="action-box">Groupe assigné entre dans le cercle — tank positionne sur le Voidshaper ciblé</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-tank">Tanks</span><span class="role-desc">Swap après le 1er soak. Le tank avec stacks reprend le mini-boss.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-soak">Mini-soak</span><span class="ability-name">Désolation (Dark Upheaval)</span></div>
+        <div class="ability-body">
+          <p>Marque plusieurs joueurs. <span class="hl">220 000 dégâts à partager entre 4-5 joueurs par marqué.</span> Si non soaké : <span class="danger">270 000 dégâts sur TOUT LE RAID.</span></p>
+          <div class="action-box">4 à 5 joueurs rejoignent chaque joueur marqué immédiatement</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-healer">Soigneurs</span><span class="role-desc">Prévoir un CD si Désolation se cumule avec Umbral Collapse.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-pos">Positionnement</span><span class="ability-name">Imperator's Glory — Buff de proximité</span></div>
+        <div class="ability-body">
+          <p>Averzian gagne <span class="danger">+75% dégâts / −99% dégâts reçus</span> à moins de <strong>10m d'une case revendiquée</strong>.</p>
+          <div class="action-box">Garder le boss à +10m des portails en permanence</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-tank">Tanks</span><span class="role-desc">Surveiller les portails actifs et éloigner le boss.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-tank">Debuff Tank</span><span class="ability-name">Blackening Wounds</span></div>
+        <div class="ability-body">
+          <p>Chaque mêlée applique <strong>−4% PV max</strong>, stackable (20s). Les adds ciblent automatiquement le tank avec le plus de stacks au spawn.</p>
+          <div class="action-box">le avec le plus de stack réceptionne la fixate</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-tank">Tanks</span><span class="role-desc">Swap coordonné avec le soak Umbral Collapse.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-dodge">Esquiver</span><span class="ability-name">Chute du vide / Courroux de l'oubli / Shadow Phalanx</span></div>
+        <div class="ability-body">
+          <p><strong>Chute du vide</strong> — cercles au sol après knockback.<br>
+          <strong>Courroux de l'oubli</strong> — lames en étoile depuis le boss vers les joueurs.<br>
+          <strong>Shadow Phalanx</strong> — troupes inciblables qui traversent la salle : trouver l'espace libre.</p>
+          <div class="action-box">Esquiver — se positionner dans les angles morts entre les patterns</div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-kick">Interrompre</span><span class="ability-name">Pitch Bulwark — Bouclier sur alliés</span></div>
+        <div class="ability-body">
+          <p>Les Éthériens lancent un bouclier absorbant sur leurs alliés. À interrompre absolument pour pouvoir tuer les adds efficacement.</p>
+          <div class="action-box">2 kicks assignés en décalé sur chaque Éthérien</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-dps">DPS</span><span class="role-desc">Priorité sur les Éthériens dès leur apparition.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HÉROÏQUE -->
+    <div id="diff-h" class="diff-content">
+      <div class="diff-intro diff-intro-h">
+        <strong style="color:var(--gold-light)">Ajouts Héroïque.</strong> Averzian est aussi buffé à proximité des adds. À 35% PV, des Voidmaws apparaissent pour soigner le boss. Toutes les mécaniques Normal s'appliquent.
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-modif">⬆ Modifié HM</span><span class="ability-name">Imperator's Glory — Aussi sur les adds</span></div>
+        <div class="ability-body">
+          <p>En plus des portails, Averzian se buffe à <strong>moins de 10m de n'importe quel add</strong>. Le boss ne peut plus être dans le regroupement des adds.</p>
+          <div class="action-box">Tank le boss séparé des adds — DPS se déplacent entre les deux cibles</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-tank">Tanks</span><span class="role-desc">Zone libre permanente entre boss et adds.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-wipe">⬆ Nouveau HM</span><span class="ability-name">Voidmaws — Soin du boss à 35%</span></div>
+        <div class="ability-body">
+          <p>À <strong>35% PV d'Averzian</strong>, des Voidmaws apparaissent et courent vers les portails pour <span class="danger">soigner le boss</span>. Chaque Voidmaw arrivant = soin significatif.</p>
+          <div class="action-box">À 35% — passer IMMÉDIATEMENT sur les Voidmaws (DPS à distance assignés avant le pull)</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-dps">DPS</span><span class="role-desc">2-3 DPS à distance mobiles désignés avant le pull. Ne pas continuer sur le boss à 35%.</span></div>
+            <div class="card-role-row"><span class="role-pill rp-healer">Soigneurs</span><span class="role-desc">Prévoir un CD à 35% — pression healing accrue sur split raid.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MYTHIQUE -->
+    <div id="diff-m" class="diff-content">
+      <div class="diff-intro diff-intro-m">
+        <strong style="color:var(--red-light)">Ajouts Mythique.</strong> Cosmic Shell (double immunité), dispel en position requis, DoT post-dispel, barre d'énergie des Voidshapers, nouvel add avec kick. Toutes les mécaniques Héroïque s'appliquent.
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-new-m">Nouveau Mythique</span><span class="ability-name">Cosmic Shell — Double immunité</span></div>
+        <div class="ability-body">
+          <p>Chaque Voidshaper apparaît avec <strong>2 stacks de Cosmic Shell</strong> — Umbral Collapse seul ne suffit plus. Pour retirer un stack : un joueur avec le <span class="hl">debuff dispellable</span> doit être positionné sur le Voidshaper au moment du dispel. <strong>2 dispels par Voidshaper ciblé.</strong></p>
+          <div class="action-box">Joueurs affectés par l'altération → positionner sur Voidshaper → signal du Raid Leader → soigneurs dispellent</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-healer">Soigneurs</span><span class="role-desc">Dispel UNIQUEMENT au signal, quand les joueurs sont en position.</span></div>
+            <div class="card-role-row"><span class="role-pill rp-all">Tout le monde</span><span class="role-desc">Si vous avez le debuff : rejoindre le Voidshaper désigné et attendre le signal.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-modif">⬆ Modifié Mythique</span><span class="ability-name">Umbral Collapse — DoT post-dispel</span></div>
+        <div class="ability-body">
+          <p>Après le soak, les joueurs dissipés reçoivent un <span class="danger">DoT de 10 secondes</span>. S'écarter du raid immédiatement.</p>
+          <div class="action-box">Post-soak : s'éloigner du raid pendant 10s</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-healer">Soigneurs</span><span class="role-desc">Maintenir en vie les joueurs isolés avec l'altération.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-kick">Nouveau Mythique</span><span class="ability-name">Add avec kick (nom à confirmer au live) — Add avec kick</span></div>
+        <div class="ability-body">
+          <p>Projette de l'énergie sombre sur des joueurs et pose des boucliers sur ses alliés. <span class="danger">Kick obligatoire.</span></p>
+          <div class="action-box">2 kicks assignés en décalé avant le pull</div>
+          <div class="card-roles">
+            <div class="card-role-row"><span class="role-pill rp-dps">DPS</span><span class="role-desc">Apparaît après chaque revendication de case.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ability-card">
+        <div class="ability-header"><span class="ability-tag tag-wipe">Enrage Soft</span><span class="ability-name">Barre d'énergie des Voidshapers</span></div>
+        <div class="ability-body">
+          <p>À 100% énergie → évolution probable en wipe. Tuer chaque Voidshaper rapidement dès qu'il est vulnérable.</p>
+          <div class="action-box">CDs DPS sur chaque fenêtre post-Cosmic Shell</div>
+        </div>
+      </div>
+
+      <div class="ops-block">
+        <div class="ops-title">Ordre des Opérations par Voidshaper</div>
+        <ol class="ops-list">
+          <li>Identifier les <strong>2 Voidshapers à tuer</strong> (ne pas créer de ligne)</li>
+          <li>Joueurs avec <strong>debuff Cosmic Shell</strong> → se positionner sur leur Voidshaper</li>
+          <li>Signal Raid Leader → <strong>soigneurs dispellent</strong> × 2 par Voidshaper</li>
+          <li>Dispellés → <strong>DoT 10s</strong> → s'écarter du raid</li>
+          <li><strong>Umbral Collapse</strong> soaké sur le Voidshaper vulnérable</li>
+          <li><strong>Burst DPS</strong> — avant 100% barre d'énergie</li>
+          <li>Répéter pour le 2e Voidshaper</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DIVERGENCES ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><path d="M13 3L24 22H2L13 3z" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/><line x1="13" y1="10" x2="13" y2="16" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="19" r="1" fill="#d97706"/></svg>
+      <span class="section-title">Notes de Divergence entre Sources</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="divergence-list">
+      <!-- <div class="div-card">
+        <div class="div-title">Groupes de soak — Division ou tout le monde ?</div>
+        <p><span class="source-tag src-guilde">Guilde</span> utilise 4 groupes alternants (1/3 puis 2/4) pour plus de sécurité.</p>
+        <p><span class="source-tag src-mt">Mythic Trap</span> et <span class="source-tag src-method">Method</span> indiquent que tout le raid peut soaker ensemble en Normal/Héroïque. <span class="source-tag src-twitch">Replay Twitch</span> confirme que la division "faisait très mal" — tout le monde ensemble fonctionne car le DoT expire avant le prochain soak. <strong>La stratégie guilde en groupes est recommandée en Mythique.</strong></p>
+      </div> -->
+      <div class="div-card">
+        <div class="div-title">Enrage inévitable — à partir de quelle vague ?</div>
+        <p><span class="source-tag src-cruella">Cruella</span> confirme : peu importe les choix, Averzian gagne à la <strong>5e vague</strong>. Viser le kill dans les 4 vagues max.</p>
+        <p><span class="source-tag src-mt">Mythic Trap</span>, <span class="source-tag src-method">Method</span> et <span class="source-tag src-guilde">Guilde</span> évoquent l'enrage sans préciser de nombre de vagues.</p>
+      </div>
+      <div class="div-card">
+        <div class="div-title">Cosmic Shell Mythique — détails techniques</div>
+        <p><span class="source-tag src-mt">Mythic Trap</span> précise 2 stacks, donc 2 dispels en position par Voidshaper ciblé.</p>
+        <p><span class="source-tag src-twitch">Replay Twitch</span> confirme le principe du dispel en position sans préciser le nombre exact de stacks. Se fier à Mythic Trap pour les chiffres.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RÉSUMÉ ── -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <svg class="icon" viewBox="0 0 26 26" fill="none"><rect x="3" y="5" width="20" height="16" rx="2" stroke="#22d3ee" stroke-width="1.5"/><line x1="7" y1="10" x2="19" y2="10" stroke="#22d3ee" stroke-width="1.5"/><line x1="7" y1="14" x2="15" y2="14" stroke="#22d3ee" stroke-width="1.5"/></svg>
+      <span class="section-title">Résumé Express</span>
+      <div class="section-line"></div>
+    </div>
+    <table class="summary-table">
+      <thead><tr><th>Priorité</th><th>Action</th><th>Qui</th><th>Diff.</th></tr></thead>
+      <tbody>
+        <tr><td>1 — CRITIQUE</td><td>Ne jamais aligner 3 cases — défendre 2/4/5/6/8 en priorité</td><td>Tout le raid</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>2 — CRITIQUE</td><td>BL au pull</td><td>Raid Leader</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>3 — CRITIQUE</td><td>Soaks : tous le monde dedans</td><td>Tout le raid</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>4 — IMPORTANT</td><td>Tank swap avant spawn adds — tank stacks prend mini-boss + adds</td><td>Tanks</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>5 — IMPORTANT</td><td>Désolation : partager à 4-5 joueurs par cible marquée</td><td>Tout le raid</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>6 — IMPORTANT</td><td>Boss à +10m des portails. HM+ : aussi à +10m des adds</td><td>Tanks</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>7 — HM+</td><td>À 35% : passer immédiatement sur les Voidmaws</td><td>DPS à distance assignés</td><td><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+        <tr><td>8 — MYTHIQUE</td><td>Cosmic Shell : dispel en position → DoT → s'écarter → soak → burst</td><td>Soigneurs + marqués</td><td><span class="badge-m">M</span></td></tr>
+        <tr><td>9 — MYTHIQUE</td><td>Kicker l'add avec kick (nom à confirmer au live)</td><td>DPS kicks assignés</td><td><span class="badge-m">M</span></td></tr>
+        <tr><td>10 — CONTINU</td><td>Esquiver Chute du vide, Courroux de l'oubli, Shadow Phalanx. Interrompre Pitch Bulwark.</td><td>Tout le raid</td><td><span class="badge-n">N</span><span class="badge-h">H</span><span class="badge-m">M</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  Sources : Mythic Trap (N/H/M) &nbsp;·&nbsp; Method — Perky (YouTube EN) &nbsp;·&nbsp; Cruella (YouTube FR) &nbsp;·&nbsp; Dlobo — Guide rapide (YouTube FR) &nbsp;·&nbsp; Replay Twitch FR &nbsp;·&nbsp; Notes de Guilde<br>
+  Guide basé sur les tests beta · Certaines mécaniques peuvent avoir évolué au live
+</footer>
+
+<script>
+function switchDiff(d, btn) {
+  document.querySelectorAll('.diff-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.diff-tab').forEach(el => el.classList.remove('act-n','act-h','act-m'));
+  document.getElementById('diff-'+d).classList.add('active');
+  btn.classList.add('act-'+d);
+}
+</script>
+</body>
+</html>

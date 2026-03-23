@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sites Utiles — Saison 1 Midnight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap">
+
+<style>
+  /* ── VARIABLES (même design system que le guide boss) ── */
+  :root {
+    --bg:       #0a090f;
+    --surface:  #111018;
+    --surface2: #181622;
+    --border:   #2a2540;
+    --accent:   #8b5cf6;
+    --accent2:  #c084fc;
+    --text:     #e2dff0;
+    --muted:    #7c6fa0;
+
+    --tank:  #ef4444;
+    --heal:  #22c55e;
+    --dps:   #60a5fa;
+    --raid:  #f59e0b;
+    --meca:  #a855f7;
+
+    --tank-bg: rgba(239,68,68,0.08);
+    --heal-bg: rgba(34,197,94,0.08);
+    --dps-bg:  rgba(96,165,250,0.08);
+    --raid-bg: rgba(245,158,11,0.08);
+    --meca-bg: rgba(168,85,247,0.10);
+
+    --radius: 2px;
+    --card-radius: 3px;
+    --transition: 0.18s ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    padding: 48px 40px 32px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .page-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .page-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px rgba(139,92,246,0.4);
+    margin-bottom: 8px;
+  }
+
+  .page-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── LAYOUT GRILLE ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition);
+    position: relative;
+  }
+
+  .card:hover {
+    border-color: rgba(139,92,246,0.45);
+    border-top-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* accents couleur rôle */
+  .card.tank  { --c: var(--tank);  --c-bg: var(--tank-bg); }
+  .card.heal  { --c: var(--heal);  --c-bg: var(--heal-bg); }
+  .card.dps   { --c: var(--dps);   --c-bg: var(--dps-bg); }
+  .card.raid  { --c: var(--raid);  --c-bg: var(--raid-bg); }
+  .card.meca  { --c: var(--meca);  --c-bg: var(--meca-bg); }
+
+  .card.tank:hover  { border-color: rgba(239,68,68,0.5);  border-top-color: var(--tank); }
+  .card.heal:hover  { border-color: rgba(34,197,94,0.5);  border-top-color: var(--heal); }
+  .card.dps:hover   { border-color: rgba(96,165,250,0.5); border-top-color: var(--dps); }
+  .card.raid:hover  { border-color: rgba(245,158,11,0.5); border-top-color: var(--raid); }
+  .card.meca:hover  { border-color: rgba(168,85,247,0.5); border-top-color: var(--meca); }
+
+  /* ── ZONE VIDÉO ── */
+  .card-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--surface2);
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .card-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .card-video video.loaded { opacity: 1; }
+
+  /* thumbnail placeholder */
+  .video-thumb {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface2);
+    transition: opacity 0.3s ease;
+  }
+
+  .video-thumb .thumb-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 18px,
+      rgba(42,37,64,0.3) 18px,
+      rgba(42,37,64,0.3) 19px
+    );
+  }
+
+  .video-thumb .thumb-icon {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(10,9,15,0.75);
+    border: 1.5px solid rgba(139,92,246,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  }
+
+  .card-video:hover .thumb-icon {
+    background: rgba(139,92,246,0.25);
+    border-color: var(--accent2);
+    transform: scale(1.08);
+  }
+
+  .thumb-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+    margin-left: 3px;
+  }
+
+  .video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    background: rgba(10,9,15,0.82);
+    color: var(--text);
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(42,37,64,0.6);
+    z-index: 2;
+  }
+
+  /* barre de progression */
+  .video-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.1s linear;
+    z-index: 3;
+  }
+
+  /* label "EN DIRECT" ou badge */
+  .video-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  .video-badge.new {
+    background: rgba(168,85,247,0.25);
+    color: var(--accent2);
+    border: 1px solid rgba(168,85,247,0.4);
+  }
+
+  .video-badge.guide {
+    background: rgba(96,165,250,0.2);
+    color: var(--dps);
+    border: 1px solid rgba(96,165,250,0.35);
+  }
+
+  .video-badge.tool {
+    background: rgba(245,158,11,0.2);
+    color: var(--raid);
+    border: 1px solid rgba(245,158,11,0.35);
+  }
+
+  /* overlay pause / contrôles */
+  .video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .card-video.playing .video-overlay.pause-overlay { opacity: 1; pointer-events: auto; }
+  .card-video.playing .video-thumb { opacity: 0; pointer-events: none; }
+
+  .pause-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(10,9,15,0.72);
+    border: 1.5px solid rgba(139,92,246,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+
+  .card-video:hover .pause-btn { background: rgba(10,9,15,0.88); }
+
+  .pause-btn svg { width: 16px; height: 16px; fill: #fff; }
+
+  /* ── CORPS DE LA CARD ── */
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .role-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    background: var(--c-bg, rgba(139,92,246,0.1));
+    color: var(--c, var(--accent));
+    border: 1px solid var(--c, var(--accent));
+    border-color: color-mix(in srgb, var(--c, var(--accent)) 35%, transparent);
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 15px;
+    color: #bbb8cc;
+    line-height: 1.6;
+  }
+
+  .card-url {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color var(--transition);
+    margin-top: auto;
+  }
+
+  .card-url:hover { color: var(--accent2); }
+
+  .card-url::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-bottom: 1px;
+  }
+
+  /* ── FOOTER PAGE ── */
+  .page-footer {
+    text-align: center;
+    padding: 24px 0 48px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .page-header, .container { padding-left: 20px; padding-right: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-label">Saison 1 Midnight &nbsp;·&nbsp; Ressources</div>
+  <div class="page-title">Sites &amp; Outils</div>
+  <div class="page-sub">Guides · Bases de données · Outils de gilde</div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION GUIDES & BOSS -->
+  <div class="section-label">Guides &amp; Boss</div>
+  <div class="cards-grid">
+
+    <div class="card meca">
+      <div class="card-video" data-src="videos/wowhead-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:08</div>
+        <span class="video-badge guide">Guide</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Base</span>
+          <div class="card-name">Wowhead</div>
+        </div>
+        <p class="card-desc">Référence complète pour les boss, loot tables, spells et mécaniques de Midnight Saison 1. Fiches détaillées avec codex, timers et stratégies communautaires.</p>
+        <a class="card-url" href="https://www.wowhead.com" target="_blank">wowhead.com</a>
+      </div>
+    </div>
+
+    <div class="card dps">
+      <div class="card-video" data-src="videos/icy-veins-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:10</div>
+        <span class="video-badge guide">Guide</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">DPS</span>
+          <div class="card-name">Icy Veins</div>
+        </div>
+        <p class="card-desc">Guides de classe et de spécialisation mis à jour pour la saison 1. BiS, rotations, talents et trinkets pour optimiser son DPS sur les boss de la Flèche du Vide.</p>
+        <a class="card-url" href="https://www.icy-veins.com" target="_blank">icy-veins.com</a>
+      </div>
+    </div>
+
+    <div class="card heal">
+      <div class="card-video" data-src="videos/questionably-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:09</div>
+        <span class="video-badge new">Nouveau</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Heal</span>
+          <div class="card-name">Questionably Epic</div>
+        </div>
+        <p class="card-desc">Simulation et théorieraft orientés soigneurs. Comparateur de trinkets, simcraft intégré et analyses de logs pour maximiser le HPS sur les encounters de Midnight.</p>
+        <a class="card-url" href="https://questionablyepic.com" target="_blank">questionablyepic.com</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION LOGS & ANALYSE -->
+  <div class="section-label">Logs &amp; Analyse de performance</div>
+  <div class="cards-grid">
+
+    <div class="card raid">
+      <div class="card-video" data-src="videos/warcraft-logs-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:10</div>
+        <span class="video-badge tool">Outil</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Raid</span>
+          <div class="card-name">Warcraft Logs</div>
+        </div>
+        <p class="card-desc">Analyse de logs de raid en temps réel. Suivi des mécaniques ratées, DPS par phase, uptime des débuffs et rankings monde. Indispensable pour identifier les points à corriger entre les pulls.</p>
+        <a class="card-url" href="https://www.warcraftlogs.com" target="_blank">warcraftlogs.com</a>
+      </div>
+    </div>
+
+    <div class="card dps">
+      <div class="card-video" data-src="videos/wipefest-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:08</div>
+        <span class="video-badge tool">Outil</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">DPS</span>
+          <div class="card-name">Wipefest</div>
+        </div>
+        <p class="card-desc">Résumé visuel des wipes à partir des logs Warcraft. Indique qui a pris les mécaniques, les morts évitables et les sorties de zone incorrectes — idéal pour les débriefs rapides entre les pulls.</p>
+        <a class="card-url" href="https://www.wipefest.gg" target="_blank">wipefest.gg</a>
+      </div>
+    </div>
+
+    <div class="card meca">
+      <div class="card-video" data-src="videos/raidbots-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:07</div>
+        <span class="video-badge tool">Outil</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Simu</span>
+          <div class="card-name">Raidbots</div>
+        </div>
+        <p class="card-desc">Simulations Simc en ligne sans installation. Top Gear pour comparer les pièces, Droptimizer pour cibler les boss selon le gain DPS espéré. Essentiel pour valider les choix d'équipement.</p>
+        <a class="card-url" href="https://www.raidbots.com" target="_blank">raidbots.com</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION COMMUNAUTÉ -->
+  <div class="section-label">Communauté &amp; Discord</div>
+  <div class="cards-grid">
+
+    <div class="card tank">
+      <div class="card-video" data-src="videos/discord-raid-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:06</div>
+        <span class="video-badge new">Communauté</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Tank</span>
+          <div class="card-name">Discord dlobo</div>
+        </div>
+        <p class="card-desc">Serveur communautaire du stream dlobo. Partage de rotations, addons, tips et organisation des raids &amp; M+ Saison 1. Rejoins le serveur pour ne rien rater des événements.</p>
+        <a class="card-url" href="https://twitch.tv/dlobo" target="_blank">twitch.tv/dlobo</a>
+      </div>
+    </div>
+
+    <div class="card heal">
+      <div class="card-video" data-src="videos/raiderio-preview.mp4" onclick="toggleVideo(this)">
+        <video preload="none" loop muted playsinline></video>
+        <div class="video-thumb">
+          <div class="thumb-bg"></div>
+          <div class="thumb-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5V2.5z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">0:09</div>
+        <span class="video-badge tool">Outil</span>
+        <div class="video-progress"></div>
+        <div class="video-overlay pause-overlay" onclick="pauseVideo(this.closest('.card-video'))">
+          <div class="pause-btn"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <span class="role-badge">Heal</span>
+          <div class="card-name">Raider.IO</div>
+        </div>
+        <p class="card-desc">Score Mythique+ et profils de raid publics. Vérification rapide du niveau des candidats pour les recrutements de gilde et pour former des groupes M+ compétitifs en Saison 1.</p>
+        <a class="card-url" href="https://raider.io" target="_blank">raider.io</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="page-footer">
+  FLÈCHE DU VIDE &nbsp;·&nbsp; SAISON 1 MIDNIGHT &nbsp;·&nbsp; RESSOURCES COMMUNAUTAIRES
+</div>
+
+<script>
+  /*
+   * Lecteur vidéo léger pour clips courts (~10s)
+   * Les vidéos sont en data-src — chargées à la demande.
+   * Si aucun fichier vidéo n'est fourni, le bouton play reste visible
+   * et n'est pas interactif (démonstration de la structure).
+   */
+
+  function toggleVideo(wrapper) {
+    const video = wrapper.querySelector('video');
+    const src   = wrapper.dataset.src;
+
+    if (wrapper.classList.contains('playing')) {
+      pauseVideo(wrapper);
+      return;
+    }
+
+    // Chargement lazy
+    if (src && !video.src) {
+      video.src = src;
+      video.addEventListener('loadeddata', () => {
+        video.classList.add('loaded');
+      });
+    }
+
+    // Démarrer
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        wrapper.classList.add('playing');
+        startProgress(wrapper, video);
+      }).catch(() => {
+        // Pas de fichier vidéo : animation de démo
+        demoPlay(wrapper);
+      });
+    } else {
+      wrapper.classList.add('playing');
+    }
+  }
+
+  function pauseVideo(wrapper) {
+    const video = wrapper.querySelector('video');
+    video.pause();
+    wrapper.classList.remove('playing');
+    clearProgressTimer(wrapper);
+  }
+
+  function startProgress(wrapper, video) {
+    const bar = wrapper.querySelector('.video-progress');
+    clearProgressTimer(wrapper);
+
+    wrapper._progressTimer = setInterval(() => {
+      if (!video.duration) return;
+      const pct = (video.currentTime / video.duration) * 100;
+      bar.style.width = pct + '%';
+
+      if (video.ended || pct >= 100) {
+        clearProgressTimer(wrapper);
+        wrapper.classList.remove('playing');
+        bar.style.width = '0%';
+        video.currentTime = 0;
+      }
+    }, 80);
+  }
+
+  function clearProgressTimer(wrapper) {
+    if (wrapper._progressTimer) {
+      clearInterval(wrapper._progressTimer);
+      wrapper._progressTimer = null;
+    }
+  }
+
+  /* Animation de démo quand aucun fichier vidéo n'est fourni */
+  function demoPlay(wrapper) {
+    const bar = wrapper.querySelector('.video-progress');
+    const dur = parseInt(wrapper.querySelector('.video-duration').textContent.replace('0:', '')) * 1000 || 8000;
+    let start = null;
+
+    wrapper.classList.add('playing');
+
+    function step(ts) {
+      if (!start) start = ts;
+      const pct = Math.min(((ts - start) / dur) * 100, 100);
+      bar.style.width = pct + '%';
+      if (pct < 100 && wrapper.classList.contains('playing')) {
+        wrapper._raf = requestAnimationFrame(step);
+      } else {
+        wrapper.classList.remove('playing');
+        bar.style.width = '0%';
+      }
+    }
+
+    if (wrapper._raf) cancelAnimationFrame(wrapper._raf);
+    wrapper._raf = requestAnimationFrame(step);
+  }
+</script>
+</body>
+</html>
